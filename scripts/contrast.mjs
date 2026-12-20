@@ -38,8 +38,8 @@ function resolve(tokens, name, theme) {
  * Evaluates the declared pairs in both themes against the flat resolved
  * [tokens] (dist/json/tokens.json). Returns `{ rows, published }`; every row
  * has `pass` true, false, or null for a decoration exemption. A text or
- * boundary pair whose foreground is the accent-fill colour on a paper
- * background fails regardless of the ratio (the amber rule).
+ * boundary pair whose foreground is the amber primitive (the highlight-fill
+ * colour) on a paper background fails regardless of the ratio (the amber rule).
  */
 export function evaluate(tokens, def) {
   const paper = upper(tokens['color.primitive.paper'].$value);
@@ -83,7 +83,7 @@ export function renderText({ rows, published }) {
   ]);
   const widths = head.map((h, i) => Math.max(h.length, ...body.map((b) => b[i].length)));
   const line = (cells) => cells.map((c, i) => c.padEnd(widths[i])).join('  ');
-  const out = [line(head), line(widths.map((w) => '-'.repeat(w))), ...body.map(line), '', 'Published ratios (decision 10), tolerance 0.1:'];
+  const out = [line(head), line(widths.map((w) => '-'.repeat(w))), ...body.map(line), '', 'Published ratios (decision 10; navy: issue #41), tolerance 0.1:'];
   for (const p of published) {
     out.push(`  ${p.fg} on ${p.bg}: ${fmt(p.measured)}:1, published ${p.ratio}:1, ${p.pass ? 'pass' : 'FAIL'}`);
   }
@@ -107,7 +107,7 @@ export function renderMarkdown({ rows, published }) {
     '',
     '## Published ratios',
     '',
-    'Decision 10 published these; the check reproduces them within 0.1.',
+    'Decision 10 published these, and the navy accent choice (issue #41) the two navy ones; the check reproduces them within 0.1.',
     '',
     '| Foreground | Background | Measured | Published | Result |',
     '| --- | --- | --- | --- | --- |',

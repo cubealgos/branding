@@ -32,9 +32,10 @@ test('mark sting is inline-safe and theme-aware', () => {
   assert.doesNotMatch(svg, /@keyframes (?!cas-)/);
   assert.match(svg, /stroke: currentColor/);
   assert.match(svg, /fill: currentColor/);
-  assert.equal(MARK_ECHO, 'var(--color-accent-fill, #D9831A)');
+  // issue #41: the echo is the accent (or the host's --cas-echo), never amber
+  assert.equal(MARK_ECHO, 'var(--cas-echo, var(--color-accent-fill, #1F3C70))');
   assert.ok(svg.includes(`stroke: ${MARK_ECHO}`));
-  assert.doesNotMatch(svg, /#(?!D9831A)[0-9a-fA-F]{6}/);
+  assert.doesNotMatch(svg, /#(?!1F3C70)[0-9a-fA-F]{6}|highlight/);
 });
 
 test('mark sting: paused until .is-playing, resting styles equal the last frame, reduced motion shows the still', () => {

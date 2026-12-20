@@ -29,14 +29,19 @@ const tokens = {
   'color.primitive.paper': token('#EDEEF1'),
   'color.primitive.amber': token('#D9831A'),
   'color.primitive.ink': token('#16181D'),
+  'color.primitive.navy': token('#1F3C70'),
   'color.theme.light.bg': token('#EDEEF1'),
   'color.theme.light.card': token('#FBFBFC'),
   'color.theme.light.fg': token('#16181D'),
-  'color.theme.light.accent-fill': token('#D9831A'),
+  'color.theme.light.accent-fill': token('#1F3C70'),
+  'color.theme.light.on-accent': token('#FBFBFC'),
+  'color.theme.light.highlight-fill': token('#D9831A'),
   'color.theme.dark.bg': token('#16181D'),
   'color.theme.dark.card': token('#23262D'),
   'color.theme.dark.fg': token('#EDEEF1'),
-  'color.theme.dark.accent-fill': token('#D9831A'),
+  'color.theme.dark.accent-fill': token('#8FB1EA'),
+  'color.theme.dark.on-accent': token('#16181D'),
+  'color.theme.dark.highlight-fill': token('#D9831A'),
 };
 
 test('a passing text pair passes in both themes', () => {
@@ -44,9 +49,9 @@ test('a passing text pair passes in both themes', () => {
   assert.ok(allPass(r));
 });
 
-test('amber rule: a text or boundary pair with amber on paper fails', () => {
+test('amber rule: a text or boundary pair with amber (highlight-fill) on paper fails', () => {
   for (const kind of ['text', 'boundary', 'large-text']) {
-    const r = evaluate(tokens, { pairs: [{ fg: 'accent-fill', bg: 'bg', kind }] });
+    const r = evaluate(tokens, { pairs: [{ fg: 'highlight-fill', bg: 'bg', kind }] });
     const light = r.rows.find((row) => row.theme === 'light');
     assert.equal(light.pass, false, kind);
     assert.match(light.reason, /amber rule/);
@@ -55,9 +60,25 @@ test('amber rule: a text or boundary pair with amber on paper fails', () => {
 });
 
 test('amber rule: a decoration pair with amber on paper is listed, not failed', () => {
-  const r = evaluate(tokens, { pairs: [{ fg: 'accent-fill', bg: 'bg', kind: 'decoration' }] });
+  const r = evaluate(tokens, { pairs: [{ fg: 'highlight-fill', bg: 'bg', kind: 'decoration' }] });
   assert.equal(r.rows[0].pass, null);
   assert.ok(allPass(r));
+});
+
+test('navy accent: a text and boundary colour on paper, not caught by the amber rule', () => {
+  for (const kind of ['text', 'boundary']) {
+    const r = evaluate(tokens, { pairs: [{ fg: 'accent-fill', bg: 'bg', kind }, { fg: 'accent-fill', bg: 'card', kind }] });
+    assert.ok(allPass(r), kind);
+    assert.ok(r.rows.every((row) => row.reason === ''));
+  }
+  near(ratio('#1F3C70', '#EDEEF1'), 9.34);
+  near(ratio('#8FB1EA', '#16181D'), 8.16);
+});
+
+test('on-accent passes 4.5:1 on the navy fill in both themes', () => {
+  const r = evaluate(tokens, { pairs: [{ fg: 'on-accent', bg: 'accent-fill', kind: 'text' }] });
+  assert.ok(allPass(r));
+  assert.deepEqual(r.rows.map((row) => row.fg), ['#FBFBFC', '#16181D']);
 });
 
 test('a text pair below 4.5:1 fails on the ratio alone', () => {

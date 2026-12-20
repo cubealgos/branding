@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 import { sourceFiles } from './validate-tokens.mjs';
 
-const roles = ['bg', 'card', 'fg', 'muted', 'rule', 'accent-fill', 'accent-text', 'on-accent'];
+const roles = ['bg', 'card', 'fg', 'muted', 'rule', 'accent-fill', 'accent-text', 'on-accent', 'highlight-fill', 'on-highlight', 'highlight-soft'];
 
 const num = (n) => String(n).replace(/^(-?)0\./, '$1.');
 

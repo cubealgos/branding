@@ -19,7 +19,11 @@ export const primitives = {
   ink: '#16181D',
   muted: '#5A5F6B',
   grid: '#CDD0D6',
+  navy: '#1F3C70',
+  'navy-dark': '#8FB1EA',
   amber: '#D9831A',
+  'amber-soft': '#EBE1D7',
+  'amber-soft-dark': '#392B1C',
   'signal-text': '#9A5A0B',
   'fish-band': '#E7CEB0',
   'on-amber-white': '#FBFBFC',
@@ -29,7 +33,7 @@ export const primitives = {
   'accent-text-dark': '#E8A452',
 };
 
-export const roles = ['bg', 'card', 'fg', 'muted', 'rule', 'accent-fill', 'accent-text', 'on-accent'];
+export const roles = ['bg', 'card', 'fg', 'muted', 'rule', 'accent-fill', 'accent-text', 'on-accent', 'highlight-fill', 'on-highlight', 'highlight-soft'];
 
 /** Flattens a token tree into `{ path, token }` leaves, inheriting `$type`. */
 export function collect(node, path = [], type = undefined, out = []) {
@@ -115,10 +119,10 @@ export function validate(trees) {
     if (!re.test(d)) errors.push(`${path}: $description must state the ${what}`);
   };
   need('color.primitive.amber', /AMBER RULE/, 'amber rule');
-  need('color.theme.light.accent-fill', /AMBER RULE/, 'amber rule');
-  need('color.theme.dark.accent-fill', /AMBER RULE/, 'amber rule');
-  need('color.theme.light.on-accent', /ON-AMBER RULE/, 'on-amber rule');
-  need('color.theme.dark.on-accent', /ON-AMBER RULE/, 'on-amber rule');
+  need('color.theme.light.highlight-fill', /AMBER RULE/, 'amber rule');
+  need('color.theme.dark.highlight-fill', /AMBER RULE/, 'amber rule');
+  need('color.theme.light.on-highlight', /ON-AMBER RULE/, 'on-amber rule');
+  need('color.theme.dark.on-highlight', /ON-AMBER RULE/, 'on-amber rule');
   need('color.accent-on-amber', /ON-AMBER RULE/, 'on-amber rule');
   // Motion: frames on every duration, four cubicBezier easings, radius justification.
   for (const [path, leaf] of leaves) {

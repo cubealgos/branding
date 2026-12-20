@@ -14,22 +14,26 @@ ever disagree, the token file wins and this page is the bug.
 
 ## Palette
 
-Eight colours make the brand. Use the token names in code (`dist/css/tokens.css`); the hex values are
-for design tools.
+Ten colours make the brand: navy is the main accent, amber the highlight. Use the token names in code
+(`dist/css/tokens.css`); the hex values are for design tools.
 
 | Colour | Hex | Token | Role |
 | --- | --- | --- | --- |
 | Paper | `#EDEEF1` | `color.primitive.paper` | Light ground; text on ink |
-| Ink | `#16181D` | `color.primitive.ink` | Text on paper, the dark ground, text and the logo on amber |
+| Ink | `#16181D` | `color.primitive.ink` | Text on paper, the dark ground, text on amber |
+| Navy | `#1F3C70` | `color.primitive.navy` | The main accent: buttons, links, active states, focus (9.3:1 on paper) |
 | Muted | `#5A5F6B` | `color.primitive.muted` | Secondary text on paper (5.5:1) |
 | Grid | `#CDD0D6` | `color.primitive.grid` | Hairlines and edges on paper; decoration |
-| Amber | `#D9831A` | `color.primitive.amber` | Fills, buttons, the mascot, the accent; decoration |
-| Signal text | `#9A5A0B` | `color.primitive.signal-text` | Amber as text on paper (4.7:1) |
+| Amber | `#D9831A` | `color.primitive.amber` | The highlight: badges, markers, highlighted items, and the mascot; never decoration |
+| Amber soft | `#EBE1D7` | `color.primitive.amber-soft` | A soft highlight ground for text: 12% amber over paper |
+| Signal text | `#9A5A0B` | `color.primitive.signal-text` | Amber as text on paper (4.7:1); no role uses it since the navy accent |
 | Fish band | `#E7CEB0` | `color.primitive.fish-band` | The clownfish band: 70% paper over amber; decoration |
-| White | `#FBFBFC` | `color.primitive.on-amber-white` | The light card surface; takes the accent role on amber |
+| White | `#FBFBFC` | `color.primitive.on-amber-white` | The light card surface; text and the logo on navy (`on-accent`); the on-amber fish body |
 
-The dark theme needs four more values of its own, because the light ones fail on ink: card `#23262D`,
-muted `#9AA0AC`, rule `#2E323B` and accent text `#E8A452`.
+The dark theme needs values of its own, because the light ones fail on ink: card `#23262D`, muted
+`#9AA0AC`, rule `#2E323B`, the light navy `#8FB1EA` (`navy-dark`, 8.2:1 on ink) and amber soft
+`#392B1C` (`amber-soft-dark`, 18% amber over ink). The amber text value `#E8A452` stays as a
+primitive, but no role uses it any more.
 
 ### Semantic roles
 
@@ -43,18 +47,33 @@ Use roles, not primitives, in interfaces. The CSS custom properties switch with 
 | `fg` (`--color-fg`) | `#16181D` | `#EDEEF1` | Body text |
 | `muted` (`--color-muted`) | `#5A5F6B` | `#9AA0AC` | Secondary text |
 | `rule` (`--color-rule`) | `#CDD0D6` | `#2E323B` | Hairlines; decoration |
-| `accent-fill` (`--color-accent-fill`) | `#D9831A` | `#D9831A` | Fills and decoration |
-| `accent-text` (`--color-accent-text`) | `#9A5A0B` | `#E8A452` | Amber-family text |
-| `on-accent` (`--color-on-accent`) | `#16181D` | `#16181D` | Text and the mark on an amber fill |
-| `focus` (`--color-focus`) | `#9A5A0B` | `#E8A452` | Focus rings (3:1 against bg and card) |
+| `accent-fill` (`--color-accent-fill`) | `#1F3C70` | `#8FB1EA` | The main accent: buttons, active states; a UI boundary |
+| `accent-text` (`--color-accent-text`) | `#1F3C70` | `#8FB1EA` | Accent text and links |
+| `on-accent` (`--color-on-accent`) | `#FBFBFC` | `#16181D` | Text and icons on a navy fill |
+| `focus` (`--color-focus`) | `#1F3C70` | `#8FB1EA` | Focus rings (3:1 against bg and card) |
+| `highlight-fill` (`--color-highlight-fill`) | `#D9831A` | `#D9831A` | The amber highlight: badges, markers, highlighted items; never decoration |
+| `on-highlight` (`--color-on-highlight`) | `#16181D` | `#16181D` | Text and icons on an amber fill |
+| `highlight-soft` (`--color-highlight-soft`) | `#EBE1D7` | `#392B1C` | A soft amber ground for highlighted text |
 
 ### The two rules
 
-1. **Amber is for fills and decoration only on paper.** It is 2.5:1 on paper, so it is never text and
-   never a UI boundary on the light ground. On ink it is 6.1:1. Amber-family text uses `accent-text`.
-2. **On amber, white takes the accent role and the mark is ink.** Text and the logo on an amber fill
-   are ink (6.1:1). White (`#FBFBFC`) on amber is 2.8:1, so it is decoration only (the amber sting's
-   echo, the fish body), never text.
+Navy carries the interface and the brand: buttons, links, active states, the focus ring, the logo's
+ground, the sting's echo and transitions. Amber only highlights something (a badge, a marker, a
+highlighted item), and it is the fish's colour. Two rules keep amber in that place:
+
+1. **Amber is only a highlight, never decoration, text or a boundary on paper.** Use it through
+   `highlight-fill` for badges and markers and `highlight-soft` for a highlighted text ground; the fish
+   are amber too. No logo, lockup, sting or transition carries amber: they use navy, ink, paper and
+   white (issue #41). It is 2.5:1 on paper, so it is never text and never a UI boundary on the
+   light ground; on ink it is 6.1:1, on navy 3.7:1. On the light ground a highlight carries its
+   meaning in its ink text or icon (`on-highlight`), never in the amber shape alone: at 2.5:1 on
+   paper and 2.8:1 on the light card, an amber-only dot or bar is below the 3:1 a graphical object
+   needs. Accent text is navy (`accent-text`), never amber; the main button is navy (`accent-fill`),
+   not amber.
+2. **On amber, text is ink, and white is decoration.** Text and icons on an amber highlight fill are
+   ink (`on-highlight`, 6.1:1); the logo is never placed on amber. White (`#FBFBFC`) on amber is 2.8:1,
+   so it is decoration only (the on-amber fish's body), never text. On navy, by contrast, text is
+   white in the light theme and ink on the dark theme's light navy (`on-accent`).
 
 ### Contrast
 
@@ -73,24 +92,38 @@ if this copy is stale.
 | `muted/bg` | dark | text | `#9AA0AC` | `#16181D` | 6.76:1 | 4.5:1 | pass |
 | `muted/card` | light | text | `#5A5F6B` | `#FBFBFC` | 6.18:1 | 4.5:1 | pass |
 | `muted/card` | dark | text | `#9AA0AC` | `#23262D` | 5.77:1 | 4.5:1 | pass |
-| `accent-text/bg` | light | text | `#9A5A0B` | `#EDEEF1` | 4.71:1 | 4.5:1 | pass |
-| `accent-text/bg` | dark | text | `#E8A452` | `#16181D` | 8.34:1 | 4.5:1 | pass |
-| `accent-text/card` | light | text | `#9A5A0B` | `#FBFBFC` | 5.29:1 | 4.5:1 | pass |
-| `accent-text/card` | dark | text | `#E8A452` | `#23262D` | 7.11:1 | 4.5:1 | pass |
-| `on-accent/accent-fill` | light | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
-| `on-accent/accent-fill` | dark | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
-| `fg/accent-fill` | light | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
-| `fg/accent-fill` | dark | decoration | `#EDEEF1` | `#D9831A` | 2.51:1 | n/a | exempt |
-| `focus/bg` | light | boundary | `#9A5A0B` | `#EDEEF1` | 4.71:1 | 3:1 | pass |
-| `focus/bg` | dark | boundary | `#E8A452` | `#16181D` | 8.34:1 | 3:1 | pass |
-| `focus/card` | light | boundary | `#9A5A0B` | `#FBFBFC` | 5.29:1 | 3:1 | pass |
-| `focus/card` | dark | boundary | `#E8A452` | `#23262D` | 7.11:1 | 3:1 | pass |
+| `accent-text/bg` | light | text | `#1F3C70` | `#EDEEF1` | 9.34:1 | 4.5:1 | pass |
+| `accent-text/bg` | dark | text | `#8FB1EA` | `#16181D` | 8.16:1 | 4.5:1 | pass |
+| `accent-text/card` | light | text | `#1F3C70` | `#FBFBFC` | 10.47:1 | 4.5:1 | pass |
+| `accent-text/card` | dark | text | `#8FB1EA` | `#23262D` | 6.96:1 | 4.5:1 | pass |
+| `on-accent/accent-fill` | light | text | `#FBFBFC` | `#1F3C70` | 10.47:1 | 4.5:1 | pass |
+| `on-accent/accent-fill` | dark | text | `#16181D` | `#8FB1EA` | 8.16:1 | 4.5:1 | pass |
+| `accent-fill/bg` | light | boundary | `#1F3C70` | `#EDEEF1` | 9.34:1 | 3:1 | pass |
+| `accent-fill/bg` | dark | boundary | `#8FB1EA` | `#16181D` | 8.16:1 | 3:1 | pass |
+| `accent-fill/card` | light | boundary | `#1F3C70` | `#FBFBFC` | 10.47:1 | 3:1 | pass |
+| `accent-fill/card` | dark | boundary | `#8FB1EA` | `#23262D` | 6.96:1 | 3:1 | pass |
+| `focus/bg` | light | boundary | `#1F3C70` | `#EDEEF1` | 9.34:1 | 3:1 | pass |
+| `focus/bg` | dark | boundary | `#8FB1EA` | `#16181D` | 8.16:1 | 3:1 | pass |
+| `focus/card` | light | boundary | `#1F3C70` | `#FBFBFC` | 10.47:1 | 3:1 | pass |
+| `focus/card` | dark | boundary | `#8FB1EA` | `#23262D` | 6.96:1 | 3:1 | pass |
+| `on-highlight/highlight-fill` | light | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
+| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
+| `fg/highlight-fill` | light | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
+| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#D9831A` | 2.51:1 | n/a | exempt |
+| `fg/highlight-soft` | light | text | `#16181D` | `#EBE1D7` | 13.77:1 | 4.5:1 | pass |
+| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#392B1C` | 11.78:1 | 4.5:1 | pass |
+| `muted/highlight-soft` | light | text | `#5A5F6B` | `#EBE1D7` | 4.96:1 | 4.5:1 | pass |
+| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#392B1C` | 5.21:1 | 4.5:1 | pass |
+| `accent-text/highlight-soft` | light | text | `#1F3C70` | `#EBE1D7` | 8.40:1 | 4.5:1 | pass |
+| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#392B1C` | 6.28:1 | 4.5:1 | pass |
+| `highlight-fill/accent-fill` | light | boundary | `#D9831A` | `#1F3C70` | 3.72:1 | 3:1 | pass |
+| `highlight-fill/accent-fill` | dark | decoration | `#D9831A` | `#8FB1EA` | 1.34:1 | n/a | exempt |
 | `rule/bg` | light | decoration | `#CDD0D6` | `#EDEEF1` | 1.33:1 | n/a | exempt |
 | `rule/bg` | dark | decoration | `#2E323B` | `#16181D` | 1.38:1 | n/a | exempt |
-| `accent-fill/bg` | light | decoration | `#D9831A` | `#EDEEF1` | 2.51:1 | n/a | exempt |
-| `accent-fill/bg` | dark | decoration | `#D9831A` | `#16181D` | 6.10:1 | n/a | exempt |
-| `accent-on-amber/accent-fill` | light | decoration | `#FBFBFC` | `#D9831A` | 2.82:1 | n/a | exempt |
-| `accent-on-amber/accent-fill` | dark | decoration | `#FBFBFC` | `#D9831A` | 2.82:1 | n/a | exempt |
+| `highlight-fill/bg` | light | decoration | `#D9831A` | `#EDEEF1` | 2.51:1 | n/a | exempt |
+| `highlight-fill/bg` | dark | decoration | `#D9831A` | `#16181D` | 6.10:1 | n/a | exempt |
+| `accent-on-amber/highlight-fill` | light | decoration | `#FBFBFC` | `#D9831A` | 2.82:1 | n/a | exempt |
+| `accent-on-amber/highlight-fill` | dark | decoration | `#FBFBFC` | `#D9831A` | 2.82:1 | n/a | exempt |
 
 ## Typography
 
@@ -142,17 +175,18 @@ still written "Cube Algos". Full detail, files and the clear-space diagram: [`lo
 | Stacked lockup | Square and narrow spaces: mark above wordmark | ![Stacked lockup](../assets/logo/png/lockup-stacked-ink-on-paper-256.png) |
 | Wordmark | Only where the mark already appears nearby | `assets/logo/wordmark.svg` |
 
-**Colourways: one colour per use, never amber.**
+**Colourways: one colour per use, never amber, never navy.** The logo itself is ink, paper, or the
+on-accent white on navy; navy is a ground, and amber is neither colour nor ground for the logo.
 
 | Ground | Logo colour | File suffix |
 | --- | --- | --- |
 | Paper `#EDEEF1` | ink | `ink-on-paper` |
-| Amber `#D9831A` | ink | `ink-on-amber` |
+| Navy `#1F3C70` | white `#FBFBFC`, `on-accent` (10.5:1) | `white-on-navy` |
 | Ink `#16181D` | paper | `paper-on-ink` |
 | Transparent, you choose the ground | `ink` or `paper` | `ink`, `paper` |
 
 ![Mark, ink on paper](../assets/logo/png/mark-ink-on-paper-128.png)
-![Mark, ink on amber](../assets/logo/png/mark-ink-on-amber-128.png)
+![Mark, white on navy](../assets/logo/png/mark-white-on-navy-128.png)
 ![Mark, paper on ink](../assets/logo/png/mark-paper-on-ink-128.png)
 
 **Clear space:** `x` on all sides, where `x` is one ring wall (14/64 of the mark's side). Nothing
@@ -163,10 +197,10 @@ enters that box.
 **Minimum size:** mark 16 px, wordmark lockup 96 px wide (print: lockup 20 mm wide). Below 16 px use
 the favicon set in `assets/favicon/`.
 
-**Misuse.** Do not recolour the logo, use amber for it in any form, stretch, squash, rotate or skew it,
-outline it or add strokes, shadows, glows, gradients or other effects, place it on a busy background
-or photograph without a solid ground, or redraw it, re-set the wordmark in a font or change the
-chamfers.
+**Misuse.** Do not recolour the logo, use amber or navy for it in any form, put it on amber or add
+amber to it, stretch, squash, rotate or skew it, outline it or add strokes, shadows, glows, gradients
+or other effects, place it on a busy background or photograph without a solid ground, or redraw it,
+re-set the wordmark in a font or change the chamfers.
 
 ## The fish
 
@@ -188,8 +222,12 @@ fish": a generic clownfish, never a specific film character. Detail and files: [
 
 | Version | Body | Band | Eyes | For |
 | --- | --- | --- | --- | --- |
-| Standard (`assets/fish/`) | amber `#D9831A` | `#E7CEB0` | ink `#16181D` | every background except amber |
+| Standard (`assets/fish/`) | amber `#D9831A` | `#E7CEB0` | ink `#16181D` | every background except amber and the dark theme's light navy `#8FB1EA` |
 | On amber (`assets/fish/on-amber/`) | white `#FBFBFC` | `#E7CEB0` | ink | amber backgrounds |
+
+The fish keep amber with the navy accent. On the light theme's navy (`#1F3C70`) the standard fish
+reads at 3.7:1; on the dark theme's light navy (`#8FB1EA`) it is only 1.3:1, so there it sits on the
+page ground, not on an accent fill (checked in [`mascot.md`](mascot.md)).
 
 **Poses and the states they mark.**
 
@@ -210,7 +248,8 @@ The system is **"Draw, then press"**, one language for interfaces and video:
 - Lines draw, shapes fill.
 - A press marks completion: scale 1.04 to 1.06 (the token is 1.05), never a bounce.
 - Calm in between.
-- Amber marks the moment.
+- The echo and transitions are in the accent (navy), never amber; amber appears only where something is
+  highlighted.
 - Still is fine: under `prefers-reduced-motion: reduce` nothing animates and the key frame shows.
 
 ### Durations
@@ -223,7 +262,7 @@ Source: `tokens/motion.json`; for video tools `dist/motion/motion.json` carries 
 | quick | 200 | 5 | 12 | Button press, small toggles |
 | base | 300 | 7 | 18 | Cards, panels, menus |
 | press | 120 | 3 | 7 | The completion press |
-| echo | 700 | 17 | 42 | The amber echo after a meaningful completion |
+| echo | 700 | 17 | 42 | The echo after a meaningful completion |
 | draw | 900 | 22 | 54 | Lines and outlines being drawn |
 | wipe | 1000 | 24 | 60 | Chamfer wipe: 500 in, 500 out |
 | sting | 1800 | 43 | 108 | The full logo sting |
@@ -234,31 +273,31 @@ Source: `tokens/motion.json`; for video tools `dist/motion/motion.json` carries 
 | --- | --- | --- |
 | draw | `cubic-bezier(.65,0,.35,1)` | Things being built: strokes and wipes |
 | settle | `cubic-bezier(.2,.8,.3,1)` | Things arriving and settling: card text, the press |
-| echo | `cubic-bezier(.1,.6,.3,1)` | The amber echo leaving the mark |
+| echo | `cubic-bezier(.1,.6,.3,1)` | The echo leaving the mark |
 | ease-out | `cubic-bezier(.3,0,.2,1)` | Hover, focus and small UI responses |
 
 None overshoots, so nothing bounces.
 
 ### Transitions
 
-- **The chamfer wipe:** an amber panel with the logo's chamfer crosses the frame; scenes switch at its
+- **The chamfer wipe:** a navy panel (`accent-fill`) with the logo's chamfer crosses the frame; scenes switch at its
   centre. 500 ms in and 500 ms out (1000 ms in all).
-- **Text rise:** lines rise into place with a small stagger, and an amber underline is drawn left to
-  right.
+- **Text rise:** lines rise into place with a small stagger, and a navy underline (`accent-fill`) is
+  drawn left to right.
 
 ### The logo sting
 
-"Draw + Ping" with a single amber echo, 1800 ms: the outline draws (0 to 900 ms), the shape fills
+"Draw + Ping" with a single echo, 1800 ms: the outline draws (0 to 900 ms), the shape fills
 (850 to 1100 ms), one echo leaves the mark (scale 1 to 1.75, fading) while the mark presses to 1.06,
-and the wordmark slides in (1200 to 1500 ms). The GIF loops at 3.2 s. On amber the mark is ink and the
-echo is white. Files, frame table and recipe: [`motion.md`](motion.md).
+and the wordmark slides in (1200 to 1500 ms). The GIF loops at 3.2 s. The echo draws in the accent, never
+amber: navy on paper, the light navy on ink, and on navy the mark and the echo are both the on-accent white. Files, frame table and recipe: [`motion.md`](motion.md).
 
 ![The sting's final frame](../assets/sting/sting-paper-still.png)
 
 ### Video structure
 
 16:9 and 9:16 share one timeline: **sting, wipe, headline, wipe, the fish swims in with a line, wipe,
-end card.** Sting videos exist at 16:9, 9:16 and 1:1 in `assets/sting/`.
+end card.** Sting videos exist on paper, ink and navy at 16:9, 9:16 and 1:1 in `assets/sting/`.
 
 ## Voice and copy rules
 
@@ -305,9 +344,11 @@ the files) needs written permission from hello@cubealgos.de. The fonts are separ
 2. Set the page on `--color-bg` and `--color-fg` in Onest 400, the headline in Onest 800 at the
    display step, and use the horizontal lockup (ink on paper, or paper on ink in the dark theme) top
    left with clear space `x` around it.
-3. Make the main button an amber fill (`--color-accent-fill`) with ink text (`--color-on-accent`) and
-   a medium chamfer; give it the focus ring from the README.
-4. Put amber text only through `--color-accent-text`, never `--color-accent-fill`.
+3. Make the main button a navy fill (`--color-accent-fill`) with `--color-on-accent` text (white in
+   light, ink in dark) and a medium chamfer; give it the focus ring from the README. Links use
+   `--color-accent-text`.
+4. Use amber only as a highlight: a badge or marker on `--color-highlight-fill` with
+   `--color-on-highlight` text, a highlighted block on `--color-highlight-soft`. Never amber text.
 5. Use the idle fish in the hero and the matching pose for any error or empty state.
 
 ```css
@@ -320,4 +361,5 @@ h1 { font-weight: 800; font-size: 3.5rem; line-height: 1.05; letter-spacing: -0.
   clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
   transition: background-color var(--duration-instant) var(--ease-out);
 }
+.badge { background: var(--color-highlight-fill); color: var(--color-on-highlight); }
 ```

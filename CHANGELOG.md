@@ -5,6 +5,33 @@ All notable changes to this repository are documented here, in the
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-20
+
+### Changed
+
+- **BREAKING:** navy is the main accent, amber becomes the highlight colour (#41). Remapped roles, both themes (light / dark):
+  - `accent-fill` (`--color-accent-fill`): amber `#D9831A` / `#D9831A` → navy `#1F3C70` / `#8FB1EA`.
+  - `accent-text` (`--color-accent-text`): `#9A5A0B` / `#E8A452` → `#1F3C70` / `#8FB1EA`.
+  - `on-accent` (`--color-on-accent`): ink `#16181D` / `#16181D` → white `#FBFBFC` / ink `#16181D`.
+  - `focus` (`--color-focus`): `#9A5A0B` / `#E8A452` → `#1F3C70` / `#8FB1EA`.
+  - What to change: anything that used `accent-fill` for an amber highlight (badge, marker, decoration) moves to the new `highlight-fill`, and its text from `on-accent` to `on-highlight`; anything that relied on amber `accent-text` now shows navy. Buttons and links on `accent-fill` / `accent-text` / `on-accent` become navy without a code change.
+- **BREAKING:** no amber in the logo or the sting; amber is only a highlight (`highlight-*` roles) and the mascot's colour (#41). The sting's echo draws in the accent instead of amber: navy `#1F3C70` on paper (`sting-paper*`), the light navy `#8FB1EA` on ink (`sting-ink*`), the on-accent white `#FBFBFC` on navy (`sting-navy*`, where the mark is white too). The mark-only sting (`assets/sting/sting-mark.svg`) reads its echo from `var(--cas-echo, var(--color-accent-fill, #1F3C70))` instead of `var(--color-accent-fill, #D9831A)`: the echo follows the navy accent, and as `<img>` its fallback is navy; on a navy fill set `--cas-echo: var(--color-on-accent)`. The chamfer wipe's panel and the text-rise underline are navy (`accent-fill`) in `docs/guidelines.md`.
+- The amber rule and the on-amber rule now apply to `highlight-fill` and `on-highlight` and say amber is a highlight, never decoration (token descriptions, `check:tokens`, `check:contrast`, `docs/guidelines.md`); `docs/contrast.md` and `tokens/contrast-pairs.json` regenerated with the navy pairs, every text pair at 4.5:1 and every boundary pair at 3:1 (#41).
+- `scripts/check-sting-frames.mjs` finds the echo by its position outside the mark, not by its colour, since on navy the echo is the mark's own white (#41).
+- `docs/mascot.md`: the fish keep amber and are checked against navy grounds (3.7:1 on `#1F3C70`; not on the dark theme's light navy) (#41).
+- `CLA.md` and `CONTRIBUTING.md`: brand-asset contributions are now stated as not covered by the CLA and accepted only under a separate written agreement, replacing the "gift of rights" wording, which is not a legal term (UrhG §29(1): copyright cannot be transferred) (#39).
+
+### Added
+
+- Navy primitives `navy` `#1F3C70` (light) and `navy-dark` `#8FB1EA` (dark), and amber soft primitives `amber-soft` `#EBE1D7` and `amber-soft-dark` `#392B1C` (#41).
+- Highlight roles for amber in both themes: `highlight-fill` (`--color-highlight-fill`, amber), `on-highlight` (`--color-on-highlight`, ink) and `highlight-soft` (`--color-highlight-soft`, `#EBE1D7` / `#392B1C`) (#41).
+- The logo on navy: the `white-on-navy` colourway, the on-accent white `#FBFBFC` on navy (10.5:1), SVG and PNG, mark and both lockups (#41).
+- The sting on navy: `sting-navy` animated SVG, stills, GIF, MP4 and WebM at 16:9, 9:16 and 1:1, white mark and white echo (#41).
+
+### Removed
+
+- **BREAKING:** the `ink-on-amber` logo colourway (`assets/logo/svg/*-ink-on-amber.svg`, `assets/logo/png/*-ink-on-amber-*.png`) and the amber sting (`assets/sting/sting-amber*`: SVG, stills, GIF, MP4, WebM); the logo is not placed on amber (#41). Use `white-on-navy` or `sting-navy*` for a coloured ground.
+
 ## [1.1.0] - 2026-10-02
 
 ### Added

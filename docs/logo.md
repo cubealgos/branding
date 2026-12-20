@@ -2,15 +2,31 @@
 
 The logo is the chamfer ring (decision 11) and the lowercase wordmark `cubealgos` (decisions 12 and 27,
 Onest ExtraBold 800, converted to outlines). One colour per use: **ink `#16181D` on paper `#EDEEF1`,
-ink on amber `#D9831A`, paper on ink. Never amber.** Amber stays with the mascot, buttons and accents.
+the on-accent white `#FBFBFC` on navy `#1F3C70` (10.5:1), and paper on ink. Never amber or navy as the logo colour,
+and never amber as its ground.** Navy is the main accent and a ground for the logo. Amber is only a highlight
+(the `highlight-*` roles) and the mascot's colour, so no logo, lockup or sting carries amber (issue #41).
 All logo files are brand assets: all rights reserved, see `assets/LICENSE.md`.
+
+## Colourways
+
+| Ground | Logo | Contrast | Files |
+| --- | --- | --- | --- |
+| Paper `#EDEEF1` | ink | 15.3:1 | `*-ink-on-paper` |
+| Navy `#1F3C70` (the main accent, light theme) | white `#FBFBFC` (`on-accent`) | 10.5:1 | `*-white-on-navy` |
+| Ink `#16181D` | paper | 15.3:1 | `*-paper-on-ink` |
+
+![Mark, white on navy](../assets/logo/png/mark-white-on-navy-128.png)
+
+There is no amber colourway: the former `*-ink-on-amber` files are withdrawn (issue #41).
+
+The logo on the dark theme's light navy `#8FB1EA` is not a colourway: use paper on ink there.
 
 ## Files
 
 | File | What |
 | --- | --- |
 | `assets/logo/mark.svg`, `wordmark.svg`, `lockup-horizontal.svg`, `lockup-stacked.svg` | Masters in `currentColor`: set `color` on the element or the `<img>`'s container (inline the SVG to recolour) |
-| `assets/logo/svg/<artwork>-<colourway>.svg` | `ink` and `paper` (transparent), `ink-on-paper`, `ink-on-amber`, `paper-on-ink` (solid background including the clear space) for the mark and both lockups |
+| `assets/logo/svg/<artwork>-<colourway>.svg` | `ink` and `paper` (transparent), `ink-on-paper`, `white-on-navy`, `paper-on-ink` (solid background including the clear space) for the mark and both lockups |
 | `assets/logo/png/<artwork>-<colourway>-<128\|256\|512\|1024>.png` | The same as PNG, wide side in px; transparent for `ink`/`paper`, solid for the filled ones |
 | `assets/logo/clear-space.svg` | The clear-space diagram below |
 
@@ -39,8 +55,9 @@ The animated, inline-ready mark (`assets/sting/sting-mark.svg`, theme-aware, sta
 
 Do not:
 
-- recolour the logo (only ink, paper, or `currentColor` set to one of those);
-- use amber for the logo, in any form;
+- recolour the logo (only ink, paper, white on navy, or `currentColor` set to one of those);
+- use amber or navy for the logo, in any form (navy is a ground: white on navy);
+- put the logo on amber, or add amber to it (an amber outline, echo or underline): amber is only a highlight;
 - stretch, squash, rotate or skew it;
 - outline it, or add strokes, shadows, glows, gradients or other effects;
 - place it on busy backgrounds or photographs without a solid ground;

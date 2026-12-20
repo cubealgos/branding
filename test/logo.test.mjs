@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { coverage, decodePng, encodePng, flatten, render } from '../scripts/lib/raster.mjs';
-import { COLOURS, MARK_D, artwork, svg, wordmark } from '../scripts/lib/logo.mjs';
+import { COLOURS, COLOURWAYS, MARK_D, artwork, svg, wordmark } from '../scripts/lib/logo.mjs';
 
 test('mark is the decided chamfer ring', () => {
   assert.equal(MARK_D, 'M0 0H45.255L64 18.745V64H18.745L0 45.255Z M14 14H39.46L50 24.54V50H24.54L14 39.46Z');
@@ -21,7 +21,23 @@ test('amber is never a logo colour', () => {
   for (const n of ['mark', 'lockup-horizontal', 'lockup-stacked']) {
     for (const [cw, fg] of [['ink', COLOURS.ink], ['paper', COLOURS.paper]]) assert.notEqual(fg, COLOURS.amber, `${n} ${cw}`);
   }
+  // ink or paper; on the navy fill the on-accent white (issue #41)
+  for (const [cw, { fg, bg }] of Object.entries(COLOURWAYS)) {
+    assert.ok([COLOURS.ink, COLOURS.paper].includes(fg) || (bg === COLOURS.navy && fg === COLOURS.white), cw);
+    assert.notEqual(bg, COLOURS.amber, `${cw}: amber is not a logo ground`);
+  }
   assert.ok(artwork('lockup-horizontal').paths.length === 2);
+});
+
+test('mark on navy (issue #41): the on-accent white on the navy primitive, no amber colourway', () => {
+  assert.equal(COLOURS.navy, '#1F3C70');
+  assert.equal(COLOURS.white, '#FBFBFC');
+  assert.deepEqual(COLOURWAYS['white-on-navy'], { fg: COLOURS.white, bg: COLOURS.navy });
+  assert.equal(COLOURWAYS['ink-on-amber'], undefined);
+  assert.equal(COLOURWAYS['paper-on-navy'], undefined);
+  const s = svg('mark', COLOURWAYS['white-on-navy'].fg, COLOURWAYS['white-on-navy'].bg);
+  assert.match(s, /<rect[^>]*fill="#1F3C70"/);
+  assert.match(s, /<path[^>]*fill="#FBFBFC"/);
 });
 
 test('rasteriser: evenodd ring leaves the void empty, coverage is antialiased', () => {
@@ -50,15 +66,22 @@ test('icons: ico holds 16, 32 and 48 px images; maskable mark stays in the safe 
 });
 
 test('sting timeline lands on the 24 fps column of the motion tokens', async () => {
-  const { T, frameOf, stingSvg, stillSvg } = await import('../scripts/lib/sting.mjs');
+  const { BACKGROUNDS, T, frameOf, stingSvg, stillSvg } = await import('../scripts/lib/sting.mjs');
   assert.equal(frameOf(T.drawEnd), 22);
   assert.equal(frameOf(T.pressPeak - T.press), 3);
   assert.equal(frameOf(T.echoEnd - T.press), 17);
   assert.equal(frameOf(1800), 43);
-  const once = stingSvg('amber');
-  assert.match(once, /stroke="#FBFBFC"/); // white echo on amber
-  assert.match(once, /fill="#16181D"/); // ink mark on amber
-  assert.match(stingSvg('paper'), /stroke="#D9831A"/);
+  // issue #41: no amber in the sting; the echo draws in the accent
+  assert.deepEqual(Object.keys(BACKGROUNDS), ['paper', 'ink', 'navy']);
+  for (const bg of Object.keys(BACKGROUNDS)) assert.doesNotMatch(stingSvg(bg, { loop: true }), /#D9831A/i, bg);
+  const once = stingSvg('paper');
+  assert.match(once, /class="a echo" stroke="#1F3C70"/); // navy echo on paper
+  assert.match(once, /class="a fillin" fill="#16181D"/); // ink mark on paper
+  assert.match(stingSvg('ink'), /class="a echo" stroke="#8FB1EA"/); // the dark theme's navy on ink
+  const navy = stingSvg('navy'); // the on-accent white mark and echo on navy
+  assert.match(navy, /<rect[^>]*fill="#1F3C70"/);
+  assert.match(navy, /class="a echo" stroke="#FBFBFC"/);
+  assert.match(navy, /class="a fillin" fill="#FBFBFC"/);
   assert.doesNotMatch(once, /<script|href=/); // self-contained
   assert.match(once, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(stillSvg('ink'), /animation|echo/);
@@ -86,7 +109,7 @@ test('sting keyframe evaluator matches the timeline', async () => {
   assert.ok(Math.abs(mid - 500) < 1);
 });
 
-test('sting frame: drawn outline, filled mark and the white echo on amber', async () => {
+test('sting frame: nothing drawn at the start, the paper ground at the end', async () => {
   const { frameAt } = await import('../scripts/lib/sting-frames.mjs');
   const { frameView } = await import('../scripts/lib/sting.mjs');
   const [w, h] = [480, 270];
