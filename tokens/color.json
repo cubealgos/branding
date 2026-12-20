@@ -2,29 +2,31 @@
   "$extensions": { "com.cubealgos.license": "Apache-2.0" },
   "color": {
     "$type": "color",
-    "$description": "Palette C (decision 10) with the navy accent (issue #41). Primitives hold the only hex values; themes reference them. Navy is the main accent (fills, accent text, focus); amber is only a highlight (highlight-* roles) and the mascot, never decoration around the logo or the interface. AMBER RULE: amber is for highlight fills only, never text or UI boundaries on the light ground (2.5:1 on paper; 6.1:1 on ink).",
+    "$description": "Palette C (decision 10) with the navy accent (issue #41) and the sky highlight (issue #47). Primitives hold the only hex values; themes reference them. Navy is the main accent (fills, accent text, focus); sky is only a highlight (highlight-* roles) and the mascot, never decoration around the logo or the interface. HIGHLIGHT RULE: the highlight is for highlight fills only, never text or UI boundaries on the light ground (sky is 2.3:1 on paper). The dark theme's highlight shade is the single primitive sky-dark.",
     "primitive": {
       "paper": { "$value": "#EDEEF1", "$description": "Light ground." },
-      "ink": { "$value": "#16181D", "$description": "Text on paper, the dark ground, the text and mark colour on an amber highlight fill (about 6.1:1) and on the dark theme's navy fill (8.2:1)." },
+      "ink": { "$value": "#16181D", "$description": "Text on paper, the dark ground, the text and mark colour on a sky highlight fill (6.7:1 light, 8.5:1 on the dark theme's sky-dark) and on the dark theme's navy fill (8.2:1)." },
       "muted": { "$value": "#5A5F6B", "$description": "Secondary text on paper (5.5:1). On ink it is only 2.8:1, so the dark theme uses muted-dark." },
       "grid": { "$value": "#CDD0D6", "$description": "Hairlines and grid edges on paper. Decoration, about 1.4:1 on paper." },
       "navy": { "$value": "#1F3C70", "$description": "The main accent in the light theme (issue #41): fills, accent text and focus. 9.3:1 on paper, 10.5:1 on the light card; text on it is white (10.5:1)." },
       "navy-dark": { "$value": "#8FB1EA", "$description": "The main accent in the dark theme (issue #41): fills, accent text and focus. 8.2:1 on ink, 7.0:1 on the dark card; text on it is ink (8.2:1)." },
-      "amber": { "$value": "#D9831A", "$description": "AMBER RULE: signal amber is the highlight colour (and the fish), not decoration: the logo, the sting and transitions carry no amber. 2.5:1 on paper, so never text or UI boundaries on the light ground; 6.1:1 on ink; 3.7:1 on navy." },
-      "amber-soft": { "$value": "#EBE1D7", "$description": "Light theme highlight-soft: 12% amber over paper, a quiet highlight ground for text (ink 13.8:1, muted 5.0:1)." },
-      "amber-soft-dark": { "$value": "#392B1C", "$description": "Dark theme highlight-soft: 18% amber over ink, a quiet highlight ground for text (paper 11.8:1, muted-dark 5.2:1)." },
-      "signal-text": { "$value": "#9A5A0B", "$description": "Amber as text on paper (4.7:1). Since #41 no role uses it; kept for consumers of the primitive." },
-      "fish-band": { "$value": "#E7CEB0", "$description": "The clownfish band: 70% paper over amber. 1.9:1 against the body, decoration only." },
-      "on-amber-white": { "$value": "#FBFBFC", "$description": "White: the light card surface and the text and mark colour on the light theme's navy fill (10.5:1). ON-AMBER RULE: on amber, white takes the accent role (the fish body on amber), about 2.8:1 so never text there." },
+      "sky": { "$value": "#67A5D9", "$description": "HIGHLIGHT RULE: sky (OKLCH 0.70 / 0.10 / 245, the navy's chroma at a lighter lightness, issue #47) is the light theme's highlight colour and the fish, not decoration: the logo, the sting and transitions carry no highlight. 2.3:1 on paper, so never text or UI boundaries on the light ground; 6.7:1 on ink; 4.1:1 on navy; ink on it 6.7:1." },
+      "sky-dark": { "$value": "#57C0E6", "$description": "HIGHLIGHT RULE: the dark theme's highlight fill (issue #47), distinct from the dark accent navy-dark. The one value to change when the owner picks the dark shade (candidates #79C0F1, #57C0E6, #4299DC, #9ED3F2); every dark highlight role reads it. Ink on it at least 5.7:1 for every candidate; never text." },
+      "sky-soft": { "$value": "#DDE5EE", "$description": "Light theme highlight-soft: 12% sky over paper, a quiet highlight ground for text (ink 14.0:1, muted 5.0:1, navy 8.5:1)." },
+      "sky-soft-dark": { "$value": "#25313F", "$description": "Dark theme highlight-soft: 18% sky over ink, a quiet highlight ground for text (paper 11.4:1, muted-dark 5.0:1, navy-dark 6.1:1). Mixed from sky, not sky-dark, so it holds whichever dark shade is picked." },
+      "amber": { "$value": "{color.primitive.sky}", "$deprecated": "Since 2.1.0 (issue #47) the highlight is sky: use color.primitive.sky. This alias is removed in the next minor or major release.", "$description": "Deprecated alias of sky (issue #47); the amber hex #D9831A is no longer a brand colour." },
+      "amber-soft": { "$value": "{color.primitive.sky-soft}", "$deprecated": "Since 2.1.0 (issue #47): use color.primitive.sky-soft. This alias is removed in the next minor or major release.", "$description": "Deprecated alias of sky-soft (issue #47)." },
+      "amber-soft-dark": { "$value": "{color.primitive.sky-soft-dark}", "$deprecated": "Since 2.1.0 (issue #47): use color.primitive.sky-soft-dark. This alias is removed in the next minor or major release.", "$description": "Deprecated alias of sky-soft-dark (issue #47)." },
+      "signal-text": { "$value": "#9A5A0B", "$description": "Amber as text on paper (4.7:1), from before issue #47. No role uses it; kept for consumers of the primitive." },
+      "fish-band": { "$value": "#C5D8EA", "$description": "The clownfish band: 70% paper over sky (issue #47). 1.8:1 against the body, decoration only." },
+      "on-amber-white": { "$value": "#FBFBFC", "$description": "White: the light card surface and the text and mark colour on the light theme's navy fill (10.5:1). ON-HIGHLIGHT RULE: on the highlight, white takes the accent role (the fish body on sky), 2.5:1 so never text there. The name is kept from 2.0 for compatibility." },
       "card-dark": { "$value": "#23262D", "$description": "Dark theme card surface (motion board starting value, proven by the contrast check)." },
       "muted-dark": { "$value": "#9AA0AC", "$description": "Dark theme secondary text (motion board starting value, proven by the contrast check)." },
       "rule-dark": { "$value": "#2E323B", "$description": "Dark theme hairlines. Decoration." },
-      "accent-text-dark": { "$value": "#E8A452", "$description": "Amber as text on ink (8.3:1). Since #41 no role uses it (accent text is navy); kept for consumers of the primitive." }
+      "accent-text-dark": { "$value": "#E8A452", "$description": "Amber as text on ink (8.3:1), from before issue #47. No role uses it (accent text is navy); kept for consumers of the primitive." }
     },
-    "accent-on-amber": {
-      "$value": "{color.primitive.on-amber-white}",
-      "$description": "ON-AMBER RULE, decoration only: white takes the accent role on an amber highlight fill (the fish body on amber). About 2.8:1 on amber, so it is never text; text on amber is on-highlight (ink)."
-    },
+    "accent-on-highlight": { "$value": "{color.primitive.on-amber-white}", "$description": "ON-HIGHLIGHT RULE, decoration only: white takes the accent role on a highlight fill (the fish body on sky). 2.5:1 on sky, so it is never text; text on the highlight is on-highlight (ink)." },
+    "accent-on-amber": { "$value": "{color.accent-on-highlight}", "$deprecated": "Since 2.1.0 (issue #47): use color.accent-on-highlight. This alias is removed in the next minor or major release.", "$description": "ON-HIGHLIGHT RULE: deprecated alias of accent-on-highlight (issue #47)." },
     "theme": {
       "light": {
         "bg": { "$value": "{color.primitive.paper}" },
@@ -36,9 +38,9 @@
         "accent-text": { "$value": "{color.primitive.navy}", "$description": "Accent-coloured text and links on bg and card: navy (9.3:1 on paper)." },
         "on-accent": { "$value": "{color.primitive.on-amber-white}", "$description": "Text and icons on a navy accent fill: white (10.5:1)." },
         "focus": { "$value": "{color.theme.light.accent-text}", "$description": "Focus ring colour: the navy accent text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element with a gap in the page colour, so its contrast is against the page, never against a navy fill." },
-        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, highlighted items; not decoration); never text or UI boundaries on the light ground (2.5:1 on paper). On the light ground a highlight carries its meaning in its ink text or icon (on-highlight), never in the amber shape alone: an amber-only dot or bar is below the 3:1 a graphical object needs. Text on it is on-highlight." },
-        "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and icons on an amber highlight fill are ink (about 6.1:1); the logo is never placed on amber. White on amber (accent-on-amber) is decoration only." },
-        "highlight-soft": { "$value": "{color.primitive.amber-soft}", "$description": "A soft amber ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
+        "highlight-fill": { "$value": "{color.primitive.sky}", "$description": "HIGHLIGHT RULE: the highlight fill (badges, markers, underlines, highlighted items; not decoration) is sky #67A5D9; never text or UI boundaries on the light ground (2.3:1 on paper). On the light ground a highlight carries its meaning in its ink text or icon (on-highlight), never in the sky shape alone: a sky-only dot or bar is below the 3:1 a graphical object needs. Text on it is on-highlight." },
+        "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-HIGHLIGHT RULE: text and icons on a sky highlight fill are ink (6.7:1; white is 2.5:1); the logo is never placed on the highlight. White on the highlight (accent-on-highlight) is decoration only." },
+        "highlight-soft": { "$value": "{color.primitive.sky-soft}", "$description": "A soft sky ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
       },
       "dark": {
         "bg": { "$value": "{color.primitive.ink}" },
@@ -50,9 +52,9 @@
         "accent-text": { "$value": "{color.primitive.navy-dark}", "$description": "Accent-coloured text and links on bg and card: light navy (8.2:1 on ink)." },
         "on-accent": { "$value": "{color.primitive.ink}", "$description": "Text and icons on the light navy accent fill: ink (8.2:1)." },
         "focus": { "$value": "{color.theme.dark.accent-text}", "$description": "Focus ring colour: the navy accent text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element with a gap in the page colour, so its contrast is against the page, never against a navy fill." },
-        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, highlighted items; not decoration). Amber is 6.1:1 on ink, but it is not text; on the light ground amber is never text or a boundary, and a highlight there carries its meaning in its ink text or icon, not in the amber shape alone. Text on it is on-highlight." },
-        "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and icons on an amber highlight fill are ink (about 6.1:1); the logo is never placed on amber. White on amber (accent-on-amber) is decoration only." },
-        "highlight-soft": { "$value": "{color.primitive.amber-soft-dark}", "$description": "A soft amber ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
+        "highlight-fill": { "$value": "{color.primitive.sky-dark}", "$description": "HIGHLIGHT RULE: the highlight fill (badges, markers, underlines, highlighted items; not decoration) is the dark theme's own shade, sky-dark, distinct from the light navy accent. It is not text; text on it is on-highlight." },
+        "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-HIGHLIGHT RULE: text and icons on the sky-dark highlight fill are ink (8.5:1; paper is 1.8:1); the logo is never placed on the highlight. White on the highlight (accent-on-highlight) is decoration only." },
+        "highlight-soft": { "$value": "{color.primitive.sky-soft-dark}", "$description": "A soft sky ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
       }
     }
   }

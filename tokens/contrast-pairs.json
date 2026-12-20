@@ -1,5 +1,5 @@
 {
-  "$description": "Declared role pairs for the WCAG 2.2 AA contrast check (scripts/contrast-check.mjs). fg and bg are semantic role names (color.theme.<theme>.<role>) or full token paths. kind is text (4.5:1), large-text (3:1; at least 24 px, or 18.66 px bold), boundary (3:1) or decoration (no threshold, a visible exemption); it can be an object with a kind per theme. AMBER RULE: amber (the highlight-fill primitive) as the foreground of a text or boundary pair on a paper background fails the check.",
+  "$description": "Declared role pairs for the WCAG 2.2 AA contrast check (scripts/contrast-check.mjs). fg and bg are semantic role names (color.theme.<theme>.<role>) or full token paths. kind is text (4.5:1), large-text (3:1; at least 24 px, or 18.66 px bold), boundary (3:1) or decoration (no threshold, a visible exemption); it can be an object with a kind per theme. HIGHLIGHT RULE: a highlight-fill colour (sky or sky-dark) as the foreground of a text or boundary pair on a paper background fails the check.",
   "pairs": [
     {
       "fg": "fg",
@@ -71,7 +71,7 @@
         "light": "text",
         "dark": "decoration"
       },
-      "note": "In the dark theme fg is paper, which is only about 2.5:1 on amber; text on an amber fill is on-highlight (ink) in both themes, so this pair is a text pair on light only."
+      "note": "In the dark theme fg is paper, which is only about 1.8:1 on sky-dark; text on a highlight fill is on-highlight (ink) in both themes, so this pair is a text pair on light only."
     },
     {
       "fg": "fg",
@@ -95,7 +95,7 @@
         "light": "boundary",
         "dark": "decoration"
       },
-      "note": "Amber on navy (the fish on a navy ground; the echo on navy is white, not amber): 3.7:1 on the light theme's navy, so the fish reads as a graphic there. On the dark theme's light navy it is about 1.3:1, decoration only: put the fish on bg or card there, not on the accent fill."
+      "note": "Sky on navy (the fish on a navy ground; the echo on navy is white, not the highlight): 4.1:1 on the light theme's navy, so the fish reads as a graphic there. On the dark theme's light navy sky-dark is about 1.1:1, decoration only: put the fish on bg or card there, not on the accent fill."
     },
     {
       "fg": "rule",
@@ -107,13 +107,13 @@
       "fg": "highlight-fill",
       "bg": "bg",
       "kind": "decoration",
-      "note": "Amber on the page ground: a highlight fill, never text or a boundary (the amber rule). Declared as decoration because the amber shape carries no meaning by itself: at 2.5:1 on paper it is below the 3:1 of a graphical object, so a highlight carries its meaning in the ink text or icon on it (on-highlight)."
+      "note": "Sky on the page ground: a highlight fill, never text or a boundary (the highlight rule). Declared as decoration because the sky shape carries no meaning by itself: at 2.3:1 on paper it is below the 3:1 of a graphical object, so a highlight carries its meaning in the ink text or icon on it (on-highlight). An underline or marker in sky is decoration on the words it marks."
     },
     {
-      "fg": "accent-on-amber",
+      "fg": "accent-on-highlight",
       "bg": "highlight-fill",
       "kind": "decoration",
-      "note": "White on amber is the fish body on amber (the on-amber fish), never text."
+      "note": "White on sky is the fish body on the highlight (the on-amber/ fish directory, name kept from 2.0), never text."
     }
   ],
   "published": [
@@ -133,14 +133,19 @@
       "ratio": 4.7
     },
     {
-      "fg": "color.primitive.amber",
+      "fg": "color.primitive.sky",
       "bg": "color.primitive.ink",
-      "ratio": 6.1
+      "ratio": 6.7
     },
     {
-      "fg": "color.primitive.amber",
+      "fg": "color.primitive.sky",
       "bg": "color.primitive.paper",
-      "ratio": 2.5
+      "ratio": 2.3
+    },
+    {
+      "fg": "color.primitive.ink",
+      "bg": "color.primitive.sky",
+      "ratio": 6.7
     },
     {
       "fg": "color.primitive.navy",
