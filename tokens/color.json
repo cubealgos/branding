@@ -2,24 +2,28 @@
   "$extensions": { "com.cubealgos.license": "Apache-2.0" },
   "color": {
     "$type": "color",
-    "$description": "Palette C (decision 10). Primitives hold the only hex values; themes reference them. AMBER RULE: amber is for fills and decoration only, never text or UI boundaries on the light ground (2.5:1 on paper; 6.1:1 on ink).",
+    "$description": "Palette C (decision 10) with the navy accent (issue #41). Primitives hold the only hex values; themes reference them. Navy is the main accent (fills, accent text, focus); amber is a highlight and decoration colour. AMBER RULE: amber is for fills and decoration only, never text or UI boundaries on the light ground (2.5:1 on paper; 6.1:1 on ink).",
     "primitive": {
       "paper": { "$value": "#EDEEF1", "$description": "Light ground." },
-      "ink": { "$value": "#16181D", "$description": "Text on paper, the dark ground, and the text and mark colour on an amber fill (about 6.1:1)." },
+      "ink": { "$value": "#16181D", "$description": "Text on paper, the dark ground, the text and mark colour on an amber highlight fill (about 6.1:1) and on the dark theme's navy fill (8.2:1)." },
       "muted": { "$value": "#5A5F6B", "$description": "Secondary text on paper (5.5:1). On ink it is only 2.8:1, so the dark theme uses muted-dark." },
       "grid": { "$value": "#CDD0D6", "$description": "Hairlines and grid edges on paper. Decoration, about 1.4:1 on paper." },
-      "amber": { "$value": "#D9831A", "$description": "AMBER RULE: signal amber is for fills and decoration only. 2.5:1 on paper, so never text or UI boundaries on the light ground; 6.1:1 on ink." },
-      "signal-text": { "$value": "#9A5A0B", "$description": "Amber as text on paper (4.7:1)." },
+      "navy": { "$value": "#1F3C70", "$description": "The main accent in the light theme (issue #41): fills, accent text and focus. 9.3:1 on paper, 10.5:1 on the light card; text on it is white (10.5:1)." },
+      "navy-dark": { "$value": "#8FB1EA", "$description": "The main accent in the dark theme (issue #41): fills, accent text and focus. 8.2:1 on ink, 7.0:1 on the dark card; text on it is ink (8.2:1)." },
+      "amber": { "$value": "#D9831A", "$description": "AMBER RULE: signal amber is the highlight and decoration colour (and the fish). 2.5:1 on paper, so never text or UI boundaries on the light ground; 6.1:1 on ink; 3.7:1 on navy." },
+      "amber-soft": { "$value": "#EBE1D7", "$description": "Light theme highlight-soft: 12% amber over paper, a quiet highlight ground for text (ink 13.8:1, muted 5.0:1)." },
+      "amber-soft-dark": { "$value": "#392B1C", "$description": "Dark theme highlight-soft: 18% amber over ink, a quiet highlight ground for text (paper 11.8:1, muted-dark 5.2:1)." },
+      "signal-text": { "$value": "#9A5A0B", "$description": "Amber as text on paper (4.7:1). Since #41 no role uses it; kept for consumers of the primitive." },
       "fish-band": { "$value": "#E7CEB0", "$description": "The clownfish band: 70% paper over amber. 1.9:1 against the body, decoration only." },
-      "on-amber-white": { "$value": "#FBFBFC", "$description": "ON-AMBER RULE: on amber, white takes the accent role (decoration, the fish body), about 2.8:1 so never text. Also the light card surface." },
+      "on-amber-white": { "$value": "#FBFBFC", "$description": "White: the light card surface and the text and mark colour on the light theme's navy fill (10.5:1). ON-AMBER RULE: on amber, white takes the accent role (decoration, the fish body), about 2.8:1 so never text there." },
       "card-dark": { "$value": "#23262D", "$description": "Dark theme card surface (motion board starting value, proven by the contrast check)." },
       "muted-dark": { "$value": "#9AA0AC", "$description": "Dark theme secondary text (motion board starting value, proven by the contrast check)." },
       "rule-dark": { "$value": "#2E323B", "$description": "Dark theme hairlines. Decoration." },
-      "accent-text-dark": { "$value": "#E8A452", "$description": "Dark theme amber text (motion board starting value, proven by the contrast check)." }
+      "accent-text-dark": { "$value": "#E8A452", "$description": "Amber as text on ink (8.3:1). Since #41 no role uses it (accent text is navy); kept for consumers of the primitive." }
     },
     "accent-on-amber": {
       "$value": "{color.primitive.on-amber-white}",
-      "$description": "ON-AMBER RULE, decoration only: white takes the accent role on an amber fill (the amber echo, the fish body). About 2.8:1 on amber, so it is never text; text on amber is on-accent (ink)."
+      "$description": "ON-AMBER RULE, decoration only: white takes the accent role on an amber highlight fill (the amber echo, the fish body). About 2.8:1 on amber, so it is never text; text on amber is on-highlight (ink)."
     },
     "theme": {
       "light": {
@@ -28,10 +32,13 @@
         "fg": { "$value": "{color.primitive.ink}" },
         "muted": { "$value": "{color.primitive.muted}" },
         "rule": { "$value": "{color.primitive.grid}", "$description": "Hairline, decoration." },
-        "accent-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: a fill and decoration colour only; never text or UI boundaries on the light ground (2.5:1 on paper). Text on it is on-accent." },
-        "accent-text": { "$value": "{color.primitive.signal-text}", "$description": "Amber-family text on paper (4.7:1)." },
-        "on-accent": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and the logo mark on an amber fill are ink (about 6.1:1). White on amber (accent-on-amber) is decoration only." },
-        "focus": { "$value": "{color.theme.light.accent-text}", "$description": "Focus ring colour: the amber-family text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element, so its contrast is against the page, never against an amber fill." }
+        "accent-fill": { "$value": "{color.primitive.navy}", "$description": "The main accent fill (buttons, active states): navy, 9.3:1 on paper, so also a UI boundary. Text and the logo mark on it are on-accent." },
+        "accent-text": { "$value": "{color.primitive.navy}", "$description": "Accent-coloured text and links on bg and card: navy (9.3:1 on paper)." },
+        "on-accent": { "$value": "{color.primitive.on-amber-white}", "$description": "Text and icons on a navy accent fill: white (10.5:1)." },
+        "focus": { "$value": "{color.theme.light.accent-text}", "$description": "Focus ring colour: the navy accent text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element with a gap in the page colour, so its contrast is against the page, never against a navy fill." },
+        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, the echo, decoration); never text or UI boundaries on the light ground (2.5:1 on paper). Text on it is on-highlight." },
+        "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and the logo mark on an amber highlight fill are ink (about 6.1:1). White on amber (accent-on-amber) is decoration only." },
+        "highlight-soft": { "$value": "{color.primitive.amber-soft}", "$description": "A soft amber ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
       },
       "dark": {
         "bg": { "$value": "{color.primitive.ink}" },
@@ -39,10 +46,13 @@
         "fg": { "$value": "{color.primitive.paper}" },
         "muted": { "$value": "{color.primitive.muted-dark}", "$description": "The dark theme's own muted: the light muted is 2.8:1 on ink." },
         "rule": { "$value": "{color.primitive.rule-dark}", "$description": "Hairline, decoration." },
-        "accent-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: a fill and decoration colour. Amber is 6.1:1 on ink, but text uses accent-text, and on the light ground amber is never text or a boundary. Text on it is on-accent." },
-        "accent-text": { "$value": "{color.primitive.accent-text-dark}" },
-        "on-accent": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and the logo mark on an amber fill are ink (about 6.1:1). White on amber (accent-on-amber) is decoration only." },
-        "focus": { "$value": "{color.theme.dark.accent-text}", "$description": "Focus ring colour: the amber-family text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element, so its contrast is against the page, never against an amber fill." }
+        "accent-fill": { "$value": "{color.primitive.navy-dark}", "$description": "The main accent fill: the dark theme's light navy, 8.2:1 on ink. Text and the logo mark on it are on-accent (ink)." },
+        "accent-text": { "$value": "{color.primitive.navy-dark}", "$description": "Accent-coloured text and links on bg and card: light navy (8.2:1 on ink)." },
+        "on-accent": { "$value": "{color.primitive.ink}", "$description": "Text and icons on the light navy accent fill: ink (8.2:1)." },
+        "focus": { "$value": "{color.theme.dark.accent-text}", "$description": "Focus ring colour: the navy accent text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element with a gap in the page colour, so its contrast is against the page, never against a navy fill." },
+        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill and decoration colour. Amber is 6.1:1 on ink, but it is not text; on the light ground amber is never text or a boundary. Text on it is on-highlight." },
+        "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and the logo mark on an amber highlight fill are ink (about 6.1:1). White on amber (accent-on-amber) is decoration only." },
+        "highlight-soft": { "$value": "{color.primitive.amber-soft-dark}", "$description": "A soft amber ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
       }
     }
   }
