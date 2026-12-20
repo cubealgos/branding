@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Generates the clownfish key-frame masters (assets/fish/<pose>.svg standard, assets/fish/on-amber/<pose>.svg)
+// Generates the clownfish key-frame masters (assets/fish/<pose>.svg standard, assets/fish/on-amber/<pose>.svg on the sky highlight)
 // and the animations (assets/fish/animated/..., assets/fish/fish.css) for the seven poses (decision 13).
 // Run: `npm run build:fish`. The GIF and WebM exports come from `npm run render:fish` (ffmpeg).
 import { POSES, VERSIONS, poseSvg } from './fishkit.mjs';

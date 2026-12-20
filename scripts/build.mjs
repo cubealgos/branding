@@ -49,7 +49,7 @@ function cssFormat({ dictionary }) {
   const dark = [];
   const rest = [];
   for (const t of dictionary.allTokens) {
-    const line = `${cssName(t.path)}: ${cssValue(t)};`;
+    const line = `${cssName(t.path)}: ${cssValue(t)};${t.$deprecated ? ` /* deprecated: ${t.$deprecated} */` : ''}`;
     if (t.path[0] === 'color' && t.path[1] === 'theme') {
       if (t.path[2] === 'light') light.push(line);
       else if (t.path[2] === 'dark') dark.push(line);
@@ -79,6 +79,7 @@ function jsonFormat({ dictionary }) {
   for (const t of dictionary.allTokens) {
     const e = { $value: t.$value, $type: t.$type };
     if (t.$description) e.$description = t.$description;
+    if (t.$deprecated) e.$deprecated = t.$deprecated;
     if (t.$extensions) e.$extensions = t.$extensions;
     out[t.path.join('.')] = e;
   }

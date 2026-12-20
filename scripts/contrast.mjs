@@ -38,13 +38,13 @@ function resolve(tokens, name, theme) {
  * Evaluates the declared pairs in both themes against the flat resolved
  * [tokens] (dist/json/tokens.json). Returns `{ rows, published }`; every row
  * has `pass` true, false, or null for a decoration exemption. A text or
- * boundary pair whose foreground is the amber primitive (the highlight-fill
- * colour) on a paper background fails regardless of the ratio (the amber rule).
+ * boundary pair whose foreground is a highlight-fill colour (sky or sky-dark)
+ * on a paper background fails regardless of the ratio (the highlight rule).
  */
 export function evaluate(tokens, def) {
   const paper = upper(tokens['color.primitive.paper'].$value);
   const lightCard = upper(tokens['color.theme.light.card'].$value);
-  const amber = upper(tokens['color.primitive.amber'].$value);
+  const highlights = new Set(themes.map((t) => upper(tokens[`color.theme.${t}.highlight-fill`].$value)));
   const rows = [];
   for (const pair of def.pairs) {
     for (const theme of themes) {
@@ -57,9 +57,9 @@ export function evaluate(tokens, def) {
       let pass = required === null ? null : r >= required;
       let reason = '';
       const onPaper = bg.hex === paper || bg.hex === lightCard;
-      if ((kind === 'text' || kind === 'large-text' || kind === 'boundary') && fg.hex === amber && onPaper) {
+      if ((kind === 'text' || kind === 'large-text' || kind === 'boundary') && highlights.has(fg.hex) && onPaper) {
         pass = false;
-        reason = 'amber rule: amber is never text or a boundary on paper';
+        reason = 'highlight rule: the highlight is never text or a boundary on paper';
       }
       rows.push({ pair: `${pair.fg}/${pair.bg}`, theme, kind, ratio: r, required, pass, fg: fg.hex, bg: bg.hex, reason });
     }
@@ -83,7 +83,7 @@ export function renderText({ rows, published }) {
   ]);
   const widths = head.map((h, i) => Math.max(h.length, ...body.map((b) => b[i].length)));
   const line = (cells) => cells.map((c, i) => c.padEnd(widths[i])).join('  ');
-  const out = [line(head), line(widths.map((w) => '-'.repeat(w))), ...body.map(line), '', 'Published ratios (decision 10; navy: issue #41), tolerance 0.1:'];
+  const out = [line(head), line(widths.map((w) => '-'.repeat(w))), ...body.map(line), '', 'Published ratios (decision 10; navy: issue #41; sky: issue #47), tolerance 0.1:'];
   for (const p of published) {
     out.push(`  ${p.fg} on ${p.bg}: ${fmt(p.measured)}:1, published ${p.ratio}:1, ${p.pass ? 'pass' : 'FAIL'}`);
   }
@@ -107,7 +107,7 @@ export function renderMarkdown({ rows, published }) {
     '',
     '## Published ratios',
     '',
-    'Decision 10 published these, and the navy accent choice (issue #41) the two navy ones; the check reproduces them within 0.1.',
+    'Decision 10 published these, the navy accent choice (issue #41) the two navy ones and the sky highlight choice (issue #47) the three sky ones; the check reproduces them within 0.1.',
     '',
     '| Foreground | Background | Measured | Published | Result |',
     '| --- | --- | --- | --- | --- |',

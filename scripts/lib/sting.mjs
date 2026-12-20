@@ -18,7 +18,7 @@ export const GIF_FPS = 25; // 3.2 s = 80 frames of 4 cs: an exact GIF delay
 export const LOOP_MS = 3200;
 export const SING_MS = D('sting'); // 1800
 /**
- * The echo draws in the accent, never amber (issue #41: amber is only a highlight): `accent-fill`
+ * The echo draws in the accent, never the highlight (issues #41 and #47: the highlight, now sky, is never decoration): `accent-fill`
  * of the ground's theme (navy on paper, the light navy on ink), and on the navy fill itself the
  * on-accent white, the same white as the mark.
  */
@@ -236,7 +236,7 @@ export function sourceHash() {
 /** Prefix of every class and keyframe name in the mark sting, so inlining it cannot touch the host page. */
 export const MARK_PREFIX = 'cas-';
 /**
- * The echo draws in the accent, never amber (issue #41): `--cas-echo` if the host sets it (on a navy
+ * The echo draws in the accent, never the highlight (issues #41 and #47): `--cas-echo` if the host sets it (on a navy
  * fill: `var(--color-on-accent)`), else `--color-accent-fill`, the navy primitive as fallback.
  */
 export const MARK_ECHO = `var(--cas-echo, var(--color-accent-fill, ${COLOURS.navy}))`;

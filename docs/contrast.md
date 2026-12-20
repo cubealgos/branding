@@ -30,35 +30,36 @@ decoration has no threshold and is listed so the exemption stays visible.
 | `focus/bg` | dark | boundary | `#8FB1EA` | `#16181D` | 8.16:1 | 3:1 | pass |
 | `focus/card` | light | boundary | `#1F3C70` | `#FBFBFC` | 10.47:1 | 3:1 | pass |
 | `focus/card` | dark | boundary | `#8FB1EA` | `#23262D` | 6.96:1 | 3:1 | pass |
-| `on-highlight/highlight-fill` | light | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
-| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
-| `fg/highlight-fill` | light | text | `#16181D` | `#D9831A` | 6.10:1 | 4.5:1 | pass |
-| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#D9831A` | 2.51:1 | n/a | exempt |
-| `fg/highlight-soft` | light | text | `#16181D` | `#EBE1D7` | 13.77:1 | 4.5:1 | pass |
-| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#392B1C` | 11.78:1 | 4.5:1 | pass |
-| `muted/highlight-soft` | light | text | `#5A5F6B` | `#EBE1D7` | 4.96:1 | 4.5:1 | pass |
-| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#392B1C` | 5.21:1 | 4.5:1 | pass |
-| `accent-text/highlight-soft` | light | text | `#1F3C70` | `#EBE1D7` | 8.40:1 | 4.5:1 | pass |
-| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#392B1C` | 6.28:1 | 4.5:1 | pass |
-| `highlight-fill/accent-fill` | light | boundary | `#D9831A` | `#1F3C70` | 3.72:1 | 3:1 | pass |
-| `highlight-fill/accent-fill` | dark | decoration | `#D9831A` | `#8FB1EA` | 1.34:1 | n/a | exempt |
+| `on-highlight/highlight-fill` | light | text | `#16181D` | `#67A5D9` | 6.73:1 | 4.5:1 | pass |
+| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#B5DEF7` | 12.48:1 | 4.5:1 | pass |
+| `fg/highlight-fill` | light | text | `#16181D` | `#67A5D9` | 6.73:1 | 4.5:1 | pass |
+| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#B5DEF7` | 1.23:1 | n/a | exempt |
+| `fg/highlight-soft` | light | text | `#16181D` | `#DDE5EE` | 13.97:1 | 4.5:1 | pass |
+| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#293037` | 11.51:1 | 4.5:1 | pass |
+| `muted/highlight-soft` | light | text | `#5A5F6B` | `#DDE5EE` | 5.03:1 | 4.5:1 | pass |
+| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#293037` | 5.09:1 | 4.5:1 | pass |
+| `accent-text/highlight-soft` | light | text | `#1F3C70` | `#DDE5EE` | 8.52:1 | 4.5:1 | pass |
+| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#293037` | 6.13:1 | 4.5:1 | pass |
+| `highlight-fill/accent-fill` | light | boundary | `#67A5D9` | `#1F3C70` | 4.11:1 | 3:1 | pass |
+| `highlight-fill/accent-fill` | dark | decoration | `#B5DEF7` | `#8FB1EA` | 1.53:1 | n/a | exempt |
 | `rule/bg` | light | decoration | `#CDD0D6` | `#EDEEF1` | 1.33:1 | n/a | exempt |
 | `rule/bg` | dark | decoration | `#2E323B` | `#16181D` | 1.38:1 | n/a | exempt |
-| `highlight-fill/bg` | light | decoration | `#D9831A` | `#EDEEF1` | 2.51:1 | n/a | exempt |
-| `highlight-fill/bg` | dark | decoration | `#D9831A` | `#16181D` | 6.10:1 | n/a | exempt |
-| `accent-on-amber/highlight-fill` | light | decoration | `#FBFBFC` | `#D9831A` | 2.82:1 | n/a | exempt |
-| `accent-on-amber/highlight-fill` | dark | decoration | `#FBFBFC` | `#D9831A` | 2.82:1 | n/a | exempt |
+| `highlight-fill/bg` | light | decoration | `#67A5D9` | `#EDEEF1` | 2.27:1 | n/a | exempt |
+| `highlight-fill/bg` | dark | decoration | `#B5DEF7` | `#16181D` | 12.48:1 | n/a | exempt |
+| `accent-on-highlight/highlight-fill` | light | decoration | `#FBFBFC` | `#67A5D9` | 2.55:1 | n/a | exempt |
+| `accent-on-highlight/highlight-fill` | dark | decoration | `#FBFBFC` | `#B5DEF7` | 1.38:1 | n/a | exempt |
 
 ## Published ratios
 
-Decision 10 published these, and the navy accent choice (issue #41) the two navy ones; the check reproduces them within 0.1.
+Decision 10 published these, the navy accent choice (issue #41) the two navy ones and the sky highlight choice (issue #47) the three sky ones; the check reproduces them within 0.1.
 
 | Foreground | Background | Measured | Published | Result |
 | --- | --- | --- | --- | --- |
 | `color.primitive.ink` | `color.primitive.paper` | 15.31:1 | 15.3:1 | pass |
 | `color.primitive.muted` | `color.primitive.paper` | 5.51:1 | 5.5:1 | pass |
 | `color.primitive.signal-text` | `color.primitive.paper` | 4.71:1 | 4.7:1 | pass |
-| `color.primitive.amber` | `color.primitive.ink` | 6.10:1 | 6.1:1 | pass |
-| `color.primitive.amber` | `color.primitive.paper` | 2.51:1 | 2.5:1 | pass |
+| `color.primitive.sky` | `color.primitive.ink` | 6.73:1 | 6.7:1 | pass |
+| `color.primitive.sky` | `color.primitive.paper` | 2.27:1 | 2.3:1 | pass |
+| `color.primitive.ink` | `color.primitive.sky` | 6.73:1 | 6.7:1 | pass |
 | `color.primitive.navy` | `color.primitive.paper` | 9.34:1 | 9.3:1 | pass |
 | `color.primitive.navy-dark` | `color.primitive.ink` | 8.16:1 | 8.2:1 | pass |
