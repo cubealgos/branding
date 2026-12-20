@@ -3,7 +3,7 @@
     "com.cubealgos.license": "Apache-2.0"
   },
   "motion": {
-    "$description": "Decision 22, \"Draw, then press\": lines draw, shapes fill; a press marks completion (scale 1.04 to 1.06, never a bounce); calm in between; amber marks the moment. Reduced motion shows the key frame.",
+    "$description": "Decision 22, \"Draw, then press\": lines draw, shapes fill; a press marks completion (scale 1.04 to 1.06, never a bounce); calm in between; the echo marks the moment in the accent (navy), never amber. Reduced motion shows the key frame.",
     "duration": {
       "$type": "duration",
       "$description": "Durations in ms; every one carries its 24 fps and 60 fps frame counts in $extensions.com.cubealgos.frames.",

@@ -36,7 +36,7 @@
         "accent-text": { "$value": "{color.primitive.navy}", "$description": "Accent-coloured text and links on bg and card: navy (9.3:1 on paper)." },
         "on-accent": { "$value": "{color.primitive.on-amber-white}", "$description": "Text and icons on a navy accent fill: white (10.5:1)." },
         "focus": { "$value": "{color.theme.light.accent-text}", "$description": "Focus ring colour: the navy accent text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element with a gap in the page colour, so its contrast is against the page, never against a navy fill." },
-        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, highlighted items; not decoration); never text or UI boundaries on the light ground (2.5:1 on paper). Text on it is on-highlight." },
+        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, highlighted items; not decoration); never text or UI boundaries on the light ground (2.5:1 on paper). On the light ground a highlight carries its meaning in its ink text or icon (on-highlight), never in the amber shape alone: an amber-only dot or bar is below the 3:1 a graphical object needs. Text on it is on-highlight." },
         "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and icons on an amber highlight fill are ink (about 6.1:1); the logo is never placed on amber. White on amber (accent-on-amber) is decoration only." },
         "highlight-soft": { "$value": "{color.primitive.amber-soft}", "$description": "A soft amber ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
       },
@@ -50,7 +50,7 @@
         "accent-text": { "$value": "{color.primitive.navy-dark}", "$description": "Accent-coloured text and links on bg and card: light navy (8.2:1 on ink)." },
         "on-accent": { "$value": "{color.primitive.ink}", "$description": "Text and icons on the light navy accent fill: ink (8.2:1)." },
         "focus": { "$value": "{color.theme.dark.accent-text}", "$description": "Focus ring colour: the navy accent text colour, a 3:1 boundary on bg and card (checked). Drawn outside the element with a gap in the page colour, so its contrast is against the page, never against a navy fill." },
-        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, highlighted items; not decoration). Amber is 6.1:1 on ink, but it is not text; on the light ground amber is never text or a boundary. Text on it is on-highlight." },
+        "highlight-fill": { "$value": "{color.primitive.amber}", "$description": "AMBER RULE: the highlight fill (badges, markers, highlighted items; not decoration). Amber is 6.1:1 on ink, but it is not text; on the light ground amber is never text or a boundary, and a highlight there carries its meaning in its ink text or icon, not in the amber shape alone. Text on it is on-highlight." },
         "on-highlight": { "$value": "{color.primitive.ink}", "$description": "ON-AMBER RULE: text and icons on an amber highlight fill are ink (about 6.1:1); the logo is never placed on amber. White on amber (accent-on-amber) is decoration only." },
         "highlight-soft": { "$value": "{color.primitive.amber-soft-dark}", "$description": "A soft amber ground for highlighted text (callouts, marked rows); fg, muted and accent-text pass 4.5:1 on it." }
       }

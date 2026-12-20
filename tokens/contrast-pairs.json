@@ -107,7 +107,7 @@
       "fg": "highlight-fill",
       "bg": "bg",
       "kind": "decoration",
-      "note": "Amber on the page ground: fills and decoration only, never text or a boundary (the amber rule)."
+      "note": "Amber on the page ground: a highlight fill, never text or a boundary (the amber rule). Declared as decoration because the amber shape carries no meaning by itself: at 2.5:1 on paper it is below the 3:1 of a graphical object, so a highlight carries its meaning in the ink text or icon on it (on-highlight)."
     },
     {
       "fg": "accent-on-amber",
