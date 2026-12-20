@@ -1,7 +1,7 @@
 # Motion: the logo sting
 
 Decision 22: "Draw, then press", and of ten stings the **Draw + Ping hybrid with a single echo**. The echo was amber
-until issue #41; it now draws in the accent, because amber is only a highlight.
+until issue #41; it now draws in the accent, because the highlight (amber then, sky since issue #47) is only a highlight.
 All files are brand assets (all rights reserved, `assets/LICENSE.md`).
 
 ## Timeline
@@ -17,7 +17,7 @@ tokens); the frames are `round(ms x 24 / 1000)`.
 | Wordmark `cubealgos` slides in beside the mark | 1200 to 1500 ms | from 29 |
 | GIF and video loop | 3200 ms: the lockup holds, fades out at 2800 to 3100 ms, restarts | 77 frames (3.208 s); the GIF is 80 frames at 25 fps = 3.200 s |
 
-Colour: **no amber.** The echo draws in the accent (`accent-fill` of the ground's theme):
+Colour: **no highlight** (neither the former amber nor sky). The echo draws in the accent (`accent-fill` of the ground's theme):
 
 | Ground | Mark | Echo |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ The **mark-only sting** (no wordmark, no background, no colourways) is for inlin
 
 Inline it (paste the SVG into the page): it is then **theme-aware**, because the mark is `currentColor` (set `color`
 on the SVG or an ancestor: ink on paper, paper on ink) and the echo is `var(--cas-echo, var(--color-accent-fill, #1F3C70))`: the accent, navy on the light theme and the
-light navy on the dark one, never amber (issue #41). On a navy fill set both to the on-accent white:
+light navy on the dark one, never the highlight (issues #41, #47). On a navy fill set both to the on-accent white:
 `color: var(--color-on-accent); --cas-echo: var(--color-on-accent)`. As
 `<img>` it cannot read the page's theme, so the mark is black and the echo the navy fallback: use inline for
 anything that must follow light and dark. Every class and keyframe is prefixed `cas-` and the SVG has no ids, so it
