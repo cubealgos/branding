@@ -25,6 +25,23 @@ The extras (`?`, `z Z`) are ink by default and read `--fish-extra`, so inline SV
 `--fish-extra: #EDEEF1` (paper); a standalone `<img>` on ink shows them in ink, so use the exports in #12 or inline it.
 The tear is always the band colour.
 
+### On navy grounds
+
+The fish keep amber when navy becomes the main accent (issue #41): amber is the highlight, and the fish are part of it.
+The standard version is the one for navy; the on-amber version stays for amber grounds only. Measured with the
+repository's contrast maths (`npm run check:contrast` declares the amber-on-navy pair as `highlight-fill/accent-fill`):
+
+| Fish colour | On navy `#1F3C70` (light theme accent) | On light navy `#8FB1EA` (dark theme accent) |
+| --- | --- | --- |
+| Body, amber `#D9831A` | 3.7:1, the silhouette reads as a graphic (3:1) | 1.3:1, does not read |
+| Band `#E7CEB0` | 7.2:1 | 1.4:1 |
+| Extras in ink `#16181D` (default) | 1.6:1, too faint: set `--fish-extra: #EDEEF1` | 8.2:1 |
+| Extras in paper `#EDEEF1` | 9.3:1 | 1.9:1 |
+
+So: **on navy `#1F3C70`, use the standard fish with paper extras** (`--fish-extra: #EDEEF1`, as on ink). **On the dark
+theme's light navy, do not place the fish**: put it on the page ground (`bg`, `card`) instead. The eyes sit on the amber
+body (6.1:1) and are unaffected by the ground.
+
 ## Poses and the states they mark
 
 | Pose | Key frame | State |

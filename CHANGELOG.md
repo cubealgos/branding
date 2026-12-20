@@ -7,7 +7,24 @@ All notable changes to this repository are documented here, in the
 
 ### Changed
 
+- **BREAKING:** navy is the main accent, amber becomes the highlight colour (#41). Remapped roles, both themes (light / dark):
+  - `accent-fill` (`--color-accent-fill`): amber `#D9831A` / `#D9831A` → navy `#1F3C70` / `#8FB1EA`.
+  - `accent-text` (`--color-accent-text`): `#9A5A0B` / `#E8A452` → `#1F3C70` / `#8FB1EA`.
+  - `on-accent` (`--color-on-accent`): ink `#16181D` / `#16181D` → white `#FBFBFC` / ink `#16181D`.
+  - `focus` (`--color-focus`): `#9A5A0B` / `#E8A452` → `#1F3C70` / `#8FB1EA`.
+  - What to change: anything that used `accent-fill` for an amber highlight (badge, marker, decoration) moves to the new `highlight-fill`, and its text from `on-accent` to `on-highlight`; anything that relied on amber `accent-text` now shows navy. Buttons and links on `accent-fill` / `accent-text` / `on-accent` become navy without a code change.
+- **BREAKING:** the mark-only sting (`assets/sting/sting-mark.svg`) reads its echo from `var(--color-highlight-fill, #D9831A)` instead of `--color-accent-fill`, so the echo stays amber; a host page that set only `--color-accent-fill` to recolour the echo must set `--color-highlight-fill` (#41).
+- The amber rule and the on-amber rule now apply to `highlight-fill` and `on-highlight` (token descriptions, `check:tokens`, `check:contrast`, `docs/guidelines.md`); `docs/contrast.md` and `tokens/contrast-pairs.json` regenerated with the navy pairs, every text pair at 4.5:1 and every boundary pair at 3:1 (#41).
+- `docs/mascot.md`: the fish keep amber and are checked against navy grounds (3.7:1 on `#1F3C70`; not on the dark theme's light navy) (#41).
+
 - `CLA.md` and `CONTRIBUTING.md`: brand-asset contributions are now stated as not covered by the CLA and accepted only under a separate written agreement, replacing the "gift of rights" wording, which is not a legal term (UrhG §29(1): copyright cannot be transferred) (#39).
+
+### Added
+
+- Navy primitives `navy` `#1F3C70` (light) and `navy-dark` `#8FB1EA` (dark), and amber soft primitives `amber-soft` `#EBE1D7` and `amber-soft-dark` `#392B1C` (#41).
+- Highlight roles for amber in both themes: `highlight-fill` (`--color-highlight-fill`, amber), `on-highlight` (`--color-on-highlight`, ink) and `highlight-soft` (`--color-highlight-soft`, `#EBE1D7` / `#392B1C`) (#41).
+- The logo on navy: the `paper-on-navy` colourway (SVG and PNG, mark and both lockups); `ink-on-amber` stays as the highlight colourway (#41).
+- The sting on navy: `sting-navy` animated SVG, stills, GIF, MP4 and WebM at 16:9, 9:16 and 1:1, paper mark with the amber echo (#41).
 
 ## [1.1.0] - 2026-10-02
 

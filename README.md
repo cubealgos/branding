@@ -39,14 +39,14 @@ buttons and inputs), `--chamfer-lg` (16px, cards and panels). Set `--c` to one o
 **Focus ring:** `clip-path` clips everything outside the element's shape, including `outline`,
 `box-shadow` and `border` outside the box, so `outline` on a chamfered element is invisible
 (verified in Chrome). Put the ring on a wrapper as a `drop-shadow` filter, which follows the
-clipped silhouette on all edges and both cut corners. Use a 3px ring in `--color-focus` (the amber-family text colour, checked at 3:1 against bg and card in both themes), 2px off the element, and switch the native outline off (verified in Chrome, both themes, on an amber button):
+clipped silhouette on all edges and both cut corners. Use a 3px ring in `--color-focus` (the navy accent text colour, checked at 3:1 against bg and card in both themes), 2px off the element, and switch the native outline off (verified in Chrome, both themes, on a chamfered button; the geometry does not depend on the colour):
 
 ```css
 .chamfer-focus { display: inline-block; }
 .chamfer-focus :focus-visible { outline: none; } /* the native outline is clipped into a stray rectangle */
 .chamfer-focus:has(:focus-visible) {
   filter:
-    /* 2px gap in the page colour, so the ring never merges with an amber fill */
+    /* 2px gap in the page colour, so the ring never merges with a navy fill */
     drop-shadow(2px 0 0 var(--color-bg)) drop-shadow(-2px 0 0 var(--color-bg))
     drop-shadow(0 2px 0 var(--color-bg)) drop-shadow(0 -2px 0 var(--color-bg))
     /* the 3px ring */
@@ -83,7 +83,7 @@ edit it by hand: change `tokens/*.json`, run `npm run build`, commit both.
 
 | Output | What |
 | --- | --- |
-| `dist/css/tokens.css` | CSS custom properties. Light is the default on `:root`; dark values are redefined under `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])` and under `:root[data-theme="dark"]`. Semantic colours are `--color-bg`, `--color-fg`, `--color-card`, `--color-muted`, `--color-rule`, `--color-accent-fill`, `--color-accent-text`, `--color-on-accent`; motion is `--duration-draw: 900ms`, `--ease-draw: cubic-bezier(.65,0,.35,1)`, `--press-scale` |
+| `dist/css/tokens.css` | CSS custom properties. Light is the default on `:root`; dark values are redefined under `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])` and under `:root[data-theme="dark"]`. Semantic colours are `--color-bg`, `--color-fg`, `--color-card`, `--color-muted`, `--color-rule`, `--color-accent-fill`, `--color-accent-text`, `--color-on-accent`, `--color-focus` (navy, the main accent) and `--color-highlight-fill`, `--color-on-highlight`, `--color-highlight-soft` (amber, the highlight); motion is `--duration-draw: 900ms`, `--ease-draw: cubic-bezier(.65,0,.35,1)`, `--press-scale` |
 | `dist/json/tokens.json` | The resolved flat token set (dotted path to `$value`, `$type`) for tools |
 | `dist/motion/motion.json` | For video tools: every duration with `ms`, `frames24`, `frames60`, every easing with `x1 y1 x2 y2` |
 
@@ -103,7 +103,7 @@ Set `data-theme="light"` or `data-theme="dark"` on `<html>` to override the visi
 with a `kind`: `text` (4.5:1), `large-text` and `boundary` (3:1) or `decoration` (no threshold, listed so
 the exemption is visible). `npm run check:contrast` evaluates them in the light and dark themes against
 `dist/json/tokens.json`, prints the table and exits 1 on any failure. The amber rule is enforced: a
-`text` or `boundary` pair with `accent-fill` (amber) on paper always fails. Results: `docs/contrast.md`.
+`text` or `boundary` pair with amber (`highlight-fill`) on paper always fails. Results: `docs/contrast.md`.
 
 ## Checks
 
