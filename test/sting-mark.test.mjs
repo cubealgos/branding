@@ -32,7 +32,7 @@ test('mark sting is inline-safe and theme-aware', () => {
   assert.doesNotMatch(svg, /@keyframes (?!cas-)/);
   assert.match(svg, /stroke: currentColor/);
   assert.match(svg, /fill: currentColor/);
-  assert.equal(MARK_ECHO, 'var(--color-accent-fill, #D9831A)');
+  assert.equal(MARK_ECHO, 'var(--color-highlight-fill, #D9831A)');
   assert.ok(svg.includes(`stroke: ${MARK_ECHO}`));
   assert.doesNotMatch(svg, /#(?!D9831A)[0-9a-fA-F]{6}/);
 });

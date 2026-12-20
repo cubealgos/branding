@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { coverage, decodePng, encodePng, flatten, render } from '../scripts/lib/raster.mjs';
-import { COLOURS, MARK_D, artwork, svg, wordmark } from '../scripts/lib/logo.mjs';
+import { COLOURS, COLOURWAYS, MARK_D, artwork, svg, wordmark } from '../scripts/lib/logo.mjs';
 
 test('mark is the decided chamfer ring', () => {
   assert.equal(MARK_D, 'M0 0H45.255L64 18.745V64H18.745L0 45.255Z M14 14H39.46L50 24.54V50H24.54L14 39.46Z');
@@ -21,7 +21,17 @@ test('amber is never a logo colour', () => {
   for (const n of ['mark', 'lockup-horizontal', 'lockup-stacked']) {
     for (const [cw, fg] of [['ink', COLOURS.ink], ['paper', COLOURS.paper]]) assert.notEqual(fg, COLOURS.amber, `${n} ${cw}`);
   }
+  for (const [cw, { fg }] of Object.entries(COLOURWAYS)) assert.ok([COLOURS.ink, COLOURS.paper].includes(fg), cw);
   assert.ok(artwork('lockup-horizontal').paths.length === 2);
+});
+
+test('mark on navy (issue #41): paper on the navy primitive, amber kept as a highlight colourway', () => {
+  assert.equal(COLOURS.navy, '#1F3C70');
+  assert.deepEqual(COLOURWAYS['paper-on-navy'], { fg: COLOURS.paper, bg: COLOURS.navy });
+  assert.deepEqual(COLOURWAYS['ink-on-amber'], { fg: COLOURS.ink, bg: COLOURS.amber });
+  const s = svg('mark', COLOURWAYS['paper-on-navy'].fg, COLOURWAYS['paper-on-navy'].bg);
+  assert.match(s, /<rect[^>]*fill="#1F3C70"/);
+  assert.match(s, /<path[^>]*fill="#EDEEF1"/);
 });
 
 test('rasteriser: evenodd ring leaves the void empty, coverage is antialiased', () => {
@@ -59,6 +69,10 @@ test('sting timeline lands on the 24 fps column of the motion tokens', async () 
   assert.match(once, /stroke="#FBFBFC"/); // white echo on amber
   assert.match(once, /fill="#16181D"/); // ink mark on amber
   assert.match(stingSvg('paper'), /stroke="#D9831A"/);
+  const navy = stingSvg('navy'); // paper mark on navy, the amber echo as highlight
+  assert.match(navy, /<rect[^>]*fill="#1F3C70"/);
+  assert.match(navy, /class="a echo" stroke="#D9831A"/);
+  assert.match(navy, /class="a fillin" fill="#EDEEF1"/);
   assert.doesNotMatch(once, /<script|href=/); // self-contained
   assert.match(once, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(stillSvg('ink'), /animation|echo/);

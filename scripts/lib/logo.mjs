@@ -16,6 +16,7 @@ const tokens = JSON.parse(readFileSync('dist/json/tokens.json', 'utf8'));
 export const COLOURS = {
   ink: tokens['color.primitive.ink'].$value,
   paper: tokens['color.primitive.paper'].$value,
+  navy: tokens['color.primitive.navy'].$value,
   amber: tokens['color.primitive.amber'].$value,
   white: tokens['color.primitive.on-amber-white'].$value,
 };
@@ -30,6 +31,7 @@ export const COLOURWAYS = {
   'ink-on-paper': { fg: COLOURS.ink, bg: COLOURS.paper },
   'ink-on-amber': { fg: COLOURS.ink, bg: COLOURS.amber },
   'paper-on-ink': { fg: COLOURS.paper, bg: COLOURS.ink },
+  'paper-on-navy': { fg: COLOURS.paper, bg: COLOURS.navy },
 };
 
 let wordmarkCache;
