@@ -62,23 +62,30 @@ for (const [bgName, c] of Object.entries(BACKGROUNDS)) {
       return m;
     });
     expect('wordmark in', first(wm, (d) => d > 0.08 * contrast), frameOf(T.wordmarkIn), 1, label);
-    // echo and press: pixels near the echo colour / the mark colour around the mark
+    // echo and press. The echo can be the mark's own colour (white on navy, issue #41), so it is found by
+    // position: pixels clearly off the background outside the pressed mark and the drawn outline (more than
+    // 3 units beyond the mark's edge, where only the echo reaches); the press counts mark-coloured pixels inside.
     const around = frames(file, rect(-28, -28, 92, 92), 240);
+    const [aw, ah] = around.dims;
+    const unitPx = aw / 120;
+    const unit = (i) => [(i % aw) / unitPx - 28, Math.floor(i / aw) / unitPx - 28];
+    const outside = (i) => {
+      const [ux, uy] = unit(i);
+      return ux < -3 || (ux > 67 && ux < 77) || uy < -3 || uy > 67; // not the wordmark (x >= 78)
+    };
+    const inside = (i) => {
+      const [ux, uy] = unit(i);
+      return ux >= -2.5 && ux <= 66.5 && uy >= -2.5 && uy <= 66.5; // the mark at its 1.06 press peak
+    };
+    const echoContrast = dist(echo, bg);
     const echoCount = around.list.map((b) => {
       let n = 0;
-      for (let i = 0; i < b.length / 3; i++) if (dist(px(b, i), echo) < 45) n++;
+      for (let i = 0; i < aw * ah; i++) if (outside(i) && dist(px(b, i), bg) > 0.3 * echoContrast) n++;
       return n;
     });
     const eStart = first(echoCount, (n) => n >= 12);
     // echo end: the last frame whose pixels outside the mark (beyond its press) still differ from the final hold frame
     const hold = around.list[60];
-    const [aw, ah] = around.dims;
-    const unitPx = aw / 120;
-    const outside = (i) => {
-      const ux = (i % aw) / unitPx - 28;
-      const uy = Math.floor(i / aw) / unitPx - 28;
-      return ux < -3 || (ux > 67 && ux < 77) || uy < -3 || uy > 67; // not the wordmark (x >= 78)
-    };
     const diffCount = around.list.map((b) => {
       let n = 0;
       for (let i = 0; i < aw * ah; i++) if (outside(i) && dist(px(b, i), px(hold, i)) > 0.06 * contrast) n++;
@@ -94,7 +101,7 @@ for (const [bgName, c] of Object.entries(BACKGROUNDS)) {
     // press peak: the mark's fill area is largest at the press peak (scale 1.06)
     const area = around.list.map((b) => {
       let n = 0;
-      for (let i = 0; i < b.length / 3; i++) if (dist(px(b, i), fg) < 60) n++;
+      for (let i = 0; i < aw * ah; i++) if (inside(i) && dist(px(b, i), fg) < 60) n++;
       return n;
     });
     const win = area.slice(24, 40);
