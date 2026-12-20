@@ -21,16 +21,26 @@ export const primitives = {
   grid: '#CDD0D6',
   navy: '#1F3C70',
   'navy-dark': '#8FB1EA',
-  amber: '#D9831A',
-  'amber-soft': '#EBE1D7',
-  'amber-soft-dark': '#392B1C',
+  sky: '#67A5D9',
+  'sky-soft': '#DDE5EE',
+  'sky-dark': '#B5DEF7',
+  'sky-soft-dark': '#293037',
   'signal-text': '#9A5A0B',
-  'fish-band': '#E7CEB0',
+  'fish-band': '#C5D8EA',
   'on-amber-white': '#FBFBFC',
   'card-dark': '#23262D',
   'muted-dark': '#9AA0AC',
   'rule-dark': '#2E323B',
   'accent-text-dark': '#E8A452',
+};
+
+
+/** Deprecated aliases kept for one minor version (issue #47): path -> the token they must reference. */
+export const deprecatedAliases = {
+  'color.primitive.amber': 'color.primitive.sky',
+  'color.primitive.amber-soft': 'color.primitive.sky-soft',
+  'color.primitive.amber-soft-dark': 'color.primitive.sky-soft-dark',
+  'color.accent-on-amber': 'color.accent-on-highlight',
 };
 
 export const roles = ['bg', 'card', 'fg', 'muted', 'rule', 'accent-fill', 'accent-text', 'on-accent', 'highlight-fill', 'on-highlight', 'highlight-soft'];
@@ -96,6 +106,14 @@ export function validate(trees) {
       errors.push(`color.primitive.${name} is ${leaf.token.$value}, expected ${expected}`);
     }
   }
+  for (const [path, target] of Object.entries(deprecatedAliases)) {
+    const leaf = leaves.get(path);
+    if (!leaf) errors.push(`missing deprecated alias ${path}`);
+    else {
+      if (leaf.token.$value !== `{${target}}`) errors.push(`${path} must be the alias {${target}}`);
+      if (typeof leaf.token.$deprecated !== 'string' || !leaf.token.$deprecated) errors.push(`${path}: needs a $deprecated message`);
+    }
+  }
   // Semantic roles: every role in both themes, referencing primitives only.
   for (const theme of ['light', 'dark']) {
     for (const role of roles) {
@@ -113,17 +131,18 @@ export function validate(trees) {
       errors.push(`${path}: hex value outside primitives`);
     }
   }
-  // Descriptions required by the amber and on-amber rules.
+  // Descriptions required by the highlight and on-highlight rules.
   const need = (path, re, what) => {
     const d = leaves.get(path)?.token.$description ?? '';
     if (!re.test(d)) errors.push(`${path}: $description must state the ${what}`);
   };
-  need('color.primitive.amber', /AMBER RULE/, 'amber rule');
-  need('color.theme.light.highlight-fill', /AMBER RULE/, 'amber rule');
-  need('color.theme.dark.highlight-fill', /AMBER RULE/, 'amber rule');
-  need('color.theme.light.on-highlight', /ON-AMBER RULE/, 'on-amber rule');
-  need('color.theme.dark.on-highlight', /ON-AMBER RULE/, 'on-amber rule');
-  need('color.accent-on-amber', /ON-AMBER RULE/, 'on-amber rule');
+  need('color.primitive.sky', /HIGHLIGHT RULE/, 'highlight rule');
+  need('color.primitive.sky-dark', /HIGHLIGHT RULE/, 'highlight rule');
+  need('color.theme.light.highlight-fill', /HIGHLIGHT RULE/, 'highlight rule');
+  need('color.theme.dark.highlight-fill', /HIGHLIGHT RULE/, 'highlight rule');
+  need('color.theme.light.on-highlight', /ON-HIGHLIGHT RULE/, 'on-highlight rule');
+  need('color.theme.dark.on-highlight', /ON-HIGHLIGHT RULE/, 'on-highlight rule');
+  need('color.accent-on-highlight', /ON-HIGHLIGHT RULE/, 'on-highlight rule');
   // Motion: frames on every duration, four cubicBezier easings, radius justification.
   for (const [path, leaf] of leaves) {
     if (leaf.type === 'duration') {

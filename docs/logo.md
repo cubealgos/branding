@@ -2,9 +2,9 @@
 
 The logo is the chamfer ring (decision 11) and the lowercase wordmark `cubealgos` (decisions 12 and 27,
 Onest ExtraBold 800, converted to outlines). One colour per use: **ink `#16181D` on paper `#EDEEF1`,
-the on-accent white `#FBFBFC` on navy `#1F3C70` (10.5:1), and paper on ink. Never amber or navy as the logo colour,
-and never amber as its ground.** Navy is the main accent and a ground for the logo. Amber is only a highlight
-(the `highlight-*` roles) and the mascot's colour, so no logo, lockup or sting carries amber (issue #41).
+the on-accent white `#FBFBFC` on navy `#1F3C70` (10.5:1), and paper on ink. Never the highlight (sky) or navy as the logo colour,
+and never the highlight as its ground.** Navy is the main accent and a ground for the logo. Sky is only a highlight
+(the `highlight-*` roles) and the mascot's colour, so no logo, lockup or sting carries it (issues #41, #47).
 All logo files are brand assets: all rights reserved, see `assets/LICENSE.md`.
 
 ## Colourways
@@ -17,7 +17,8 @@ All logo files are brand assets: all rights reserved, see `assets/LICENSE.md`.
 
 ![Mark, white on navy](../assets/logo/png/mark-white-on-navy-128.png)
 
-There is no amber colourway: the former `*-ink-on-amber` files are withdrawn (issue #41).
+There is no highlight colourway: the former `*-ink-on-amber` files are withdrawn (issue #41), and there is no sky one
+(issue #47).
 
 The logo on the dark theme's light navy `#8FB1EA` is not a colourway: use paper on ink there.
 
@@ -56,8 +57,8 @@ The animated, inline-ready mark (`assets/sting/sting-mark.svg`, theme-aware, sta
 Do not:
 
 - recolour the logo (only ink, paper, white on navy, or `currentColor` set to one of those);
-- use amber or navy for the logo, in any form (navy is a ground: white on navy);
-- put the logo on amber, or add amber to it (an amber outline, echo or underline): amber is only a highlight;
+- use the highlight (sky) or navy for the logo, in any form (navy is a ground: white on navy);
+- put the logo on the highlight, or add the highlight to it (a sky outline, echo or underline): sky is only a highlight;
 - stretch, squash, rotate or skew it;
 - outline it, or add strokes, shadows, glows, gradients or other effects;
 - place it on busy backgrounds or photographs without a solid ground;

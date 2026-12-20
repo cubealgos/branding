@@ -75,7 +75,7 @@ npm run build:fish     # the clownfish key-frame and animated SVGs and fish.css 
 npm run check:fish-motion # headless Chrome: no animation under prefers-reduced-motion: reduce (needs Chrome)
 npm run package        # release assets into release/ (gitignored): zips, tokens, SHA256SUMS; see docs/releasing.md
 npm run build:sting    # the animated sting SVGs and stills; videos and GIFs: npm run render:sting (local, needs ffmpeg)
-npm test               # unit tests (contrast maths, the amber rule)
+npm test               # unit tests (contrast maths, the highlight rule)
 ```
 
 `dist/` is generated and committed, so consumers read it on GitHub and can pin a release. Never
@@ -83,7 +83,7 @@ edit it by hand: change `tokens/*.json`, run `npm run build`, commit both.
 
 | Output | What |
 | --- | --- |
-| `dist/css/tokens.css` | CSS custom properties. Light is the default on `:root`; dark values are redefined under `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])` and under `:root[data-theme="dark"]`. Semantic colours are `--color-bg`, `--color-fg`, `--color-card`, `--color-muted`, `--color-rule`, `--color-accent-fill`, `--color-accent-text`, `--color-on-accent`, `--color-focus` (navy, the main accent) and `--color-highlight-fill`, `--color-on-highlight`, `--color-highlight-soft` (amber, the highlight); motion is `--duration-draw: 900ms`, `--ease-draw: cubic-bezier(.65,0,.35,1)`, `--press-scale` |
+| `dist/css/tokens.css` | CSS custom properties. Light is the default on `:root`; dark values are redefined under `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])` and under `:root[data-theme="dark"]`. Semantic colours are `--color-bg`, `--color-fg`, `--color-card`, `--color-muted`, `--color-rule`, `--color-accent-fill`, `--color-accent-text`, `--color-on-accent`, `--color-focus` (navy, the main accent) and `--color-highlight-fill`, `--color-on-highlight`, `--color-highlight-soft` (sky, the highlight; dark shade from the one primitive `sky-dark`); motion is `--duration-draw: 900ms`, `--ease-draw: cubic-bezier(.65,0,.35,1)`, `--press-scale` |
 | `dist/json/tokens.json` | The resolved flat token set (dotted path to `$value`, `$type`) for tools |
 | `dist/motion/motion.json` | For video tools: every duration with `ms`, `frames24`, `frames60`, every easing with `x1 y1 x2 y2` |
 
@@ -102,8 +102,8 @@ Set `data-theme="light"` or `data-theme="dark"` on `<html>` to override the visi
 `tokens/contrast-pairs.json` declares the role pairs (`fg/bg`, `muted/card`, `on-accent/accent-fill`, ...)
 with a `kind`: `text` (4.5:1), `large-text` and `boundary` (3:1) or `decoration` (no threshold, listed so
 the exemption is visible). `npm run check:contrast` evaluates them in the light and dark themes against
-`dist/json/tokens.json`, prints the table and exits 1 on any failure. The amber rule is enforced: a
-`text` or `boundary` pair with amber (`highlight-fill`) on paper always fails. Results: `docs/contrast.md`.
+`dist/json/tokens.json`, prints the table and exits 1 on any failure. The highlight rule is enforced: a
+`text` or `boundary` pair with the highlight (`highlight-fill`, sky) on paper always fails. Results: `docs/contrast.md`.
 
 ## Checks
 
@@ -113,7 +113,7 @@ on GitHub-hosted runners only; verification only, nothing deploys. Run each loca
 | Workflow | Locally | What it fails on |
 | --- | --- | --- |
 | `build` | `npm run build && git status --short dist` and `npm run check:fresh` | a stale committed `dist/`, `docs/contrast.md` or generated asset (`assets/logo/`, `assets/favicon/`, `assets/sting/`, `assets/fish/`; PNGs compared by pixels; rendered GIF/MP4/WebM by size, frames and duration), and `npm run check:fish-motion` (reduced motion in headless Chrome) |
-| `contrast` | `npm run check:contrast`, `npm test` | a role pair under its WCAG 2.2 AA threshold; amber text or boundary on paper |
+| `contrast` | `npm run check:contrast`, `npm test` | a role pair under its WCAG 2.2 AA threshold; highlight (sky) text or boundary on paper |
 | `licence-check` | `npm run check:licence` | a lockfile package (production or dev) on the deny list, not on the allow list, unknown, or MPL-2.0 without a recorded exception in `docs/licence-exceptions.toml`; exceptions are printed every run |
 | `branch-lint` | `npm run check:branch [-- <branch>]` | a branch not named `<family>/<N>-<slug>` |
 | `lint-history` | `npm run check:history` | a commit subject not `type(scope): description (#N)`, unless its full SHA is in `tool/commit-baseline.txt` (the 2023 commit only) |

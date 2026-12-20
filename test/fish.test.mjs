@@ -30,8 +30,8 @@ test('silhouette, tail and band are identical in all seven poses', () => {
 
 test('only the two colour versions, hex exactly as decided', () => {
   const colours = (v) => new Set([...svgs(v).map(([, s]) => s).join('').matchAll(/#[0-9A-Fa-f]{6}/g)].map((m) => m[0].toUpperCase()));
-  assert.deepEqual([...colours('standard')].sort(), ['#16181D', '#D9831A', '#E7CEB0']);
-  assert.deepEqual([...colours('on-amber')].sort(), ['#16181D', '#E7CEB0', '#FBFBFC']);
+  assert.deepEqual([...colours('standard')].sort(), ['#16181D', '#67A5D9', '#C5D8EA']);
+  assert.deepEqual([...colours('on-amber')].sort(), ['#16181D', '#C5D8EA', '#FBFBFC']);
 });
 
 test('no stroke or outline on the body or tail; strokes only on the happy and dead eyes', () => {

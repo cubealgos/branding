@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Generates the favicon and app icon set under assets/favicon/ from the mark
-// (one colour, never amber): the SVG favicon, favicon.ico (16, 32, 48), the
+// (one colour, never the highlight): the SVG favicon, favicon.ico (16, 32, 48), the
 // apple-touch icon, the 192 and 512 icons and their maskable twins.
 // Run: `npm run build:icons`. Same output on every machine (own rasteriser).
 import { COLOURS, MARK_D, hex } from './lib/logo.mjs';

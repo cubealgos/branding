@@ -18,8 +18,11 @@ Decision 13: the secondary character is a chubby clownfish with a forked tail. I
 
 | Version | Body | Band | Eyes | For |
 | --- | --- | --- | --- | --- |
-| standard (`assets/fish/`) | amber `#D9831A` | `fish-band` `#E7CEB0` (1.9:1 on the body, decoration only) | ink `#16181D` | every background except amber and the dark theme's light navy `#8FB1EA` |
-| on amber (`assets/fish/on-amber/`) | white `#FBFBFC` | `#E7CEB0` (now darker than the body) | ink | amber backgrounds |
+| standard (`assets/fish/`) | sky `#67A5D9` (the highlight) | `fish-band` `#C5D8EA` (1.8:1 on the body, decoration only) | ink `#16181D` | every background except the highlight and the dark theme's light navy `#8FB1EA` |
+| on the highlight (`assets/fish/on-amber/`) | white `#FBFBFC` | `#C5D8EA` (now darker than the body) | ink | highlight (sky) backgrounds |
+
+The fish take the highlight colour (issue #47): sky `#67A5D9`, with the band 70% paper over sky. The `on-amber/`
+folders keep their name from 2.0, so no path breaks; they hold the white fish for a sky ground.
 
 The extras (`?`, `z Z`) are ink by default and read `--fish-extra`, so inline SVG on an ink background sets
 `--fish-extra: #EDEEF1` (paper); a standalone `<img>` on ink shows them in ink, so use the exports in #12 or inline it.
@@ -27,20 +30,21 @@ The tear is always the band colour.
 
 ### On navy grounds
 
-The fish keep amber when navy becomes the main accent (issue #41): amber is the highlight, and the fish are part of it.
-The standard version is the one for navy; the on-amber version stays for amber grounds only. Measured with the
-repository's contrast maths (`npm run check:contrast` declares the amber-on-navy pair as `highlight-fill/accent-fill`):
+The fish are part of the highlight, which is sky since issue #47 (amber before it, from issue #41).
+The standard version is the one for navy; the white version in `on-amber/` stays for highlight grounds only. Measured
+with the repository's contrast maths (`npm run check:contrast` declares the highlight-on-navy pair as
+`highlight-fill/accent-fill`):
 
 | Fish colour | On navy `#1F3C70` (light theme accent) | On light navy `#8FB1EA` (dark theme accent) |
 | --- | --- | --- |
-| Body, amber `#D9831A` | 3.7:1, the silhouette reads as a graphic (3:1) | 1.3:1, does not read |
-| Band `#E7CEB0` | 7.2:1 | 1.4:1 |
+| Body, sky `#67A5D9` | 4.1:1, the silhouette reads as a graphic (3:1) | 1.2:1, does not read |
+| Band `#C5D8EA` | 7.4:1 | 1.5:1 |
 | Extras in ink `#16181D` (default) | 1.6:1, too faint: set `--fish-extra: #EDEEF1` | 8.2:1 |
 | Extras in paper `#EDEEF1` | 9.3:1 | 1.9:1 |
 
 So: **on navy `#1F3C70`, use the standard fish with paper extras** (`--fish-extra: #EDEEF1`, as on ink). **On the dark
-theme's light navy, do not place the fish**: put it on the page ground (`bg`, `card`) instead. The eyes sit on the amber
-body (6.1:1) and are unaffected by the ground.
+theme's light navy, do not place the fish**: put it on the page ground (`bg`, `card`) instead. The eyes sit on the sky
+body (6.7:1) and are unaffected by the ground.
 
 ## Poses and the states they mark
 

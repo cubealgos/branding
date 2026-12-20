@@ -5,6 +5,28 @@ All notable changes to this repository are documented here, in the
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-20
+
+### Changed
+
+- The highlight moves from amber to sky (#47). Remapped roles, light / dark:
+  - `highlight-fill` (`--color-highlight-fill`): amber `#D9831A` / `#D9831A` → sky `#67A5D9` / `#B5DEF7`.
+  - `highlight-soft` (`--color-highlight-soft`): `#EBE1D7` / `#392B1C` → `#DDE5EE` / `#293037`.
+  - `on-highlight` (`--color-on-highlight`) stays ink `#16181D` (6.7:1 on sky, 12.5:1 on `#B5DEF7`).
+  - Sky `#67A5D9` (OKLCH 0.70 / 0.10 / 245) is the navy's chroma at a lighter lightness. The dark theme has its own shade, the pale sky `#B5DEF7`, read from the single primitive `sky-dark`; its soft ground `#293037` is 12% of it over ink.
+  - No code change is needed: anything on the `highlight-*` roles turns sky.
+- The mascot takes the highlight colour: the fish body is sky `#67A5D9` and the band (`fish-band`) `#C5D8EA`, 70% paper over sky, in every static and animated SVG and in the GIF and WebM exports. The white fish for a highlight ground stays in `assets/fish/on-amber/` and `assets/fish/animated/on-amber/` (folder names kept so no path breaks) (#47).
+- The amber rule and the on-amber rule are now the highlight rule and the on-highlight rule (token descriptions, `check:tokens`, `check:contrast`, `docs/guidelines.md`); `check:contrast` fails sky or `sky-dark` as text or a boundary on paper. `docs/contrast.md`, `docs/guidelines.md`, `docs/mascot.md`, `docs/logo.md` and `docs/motion.md` updated; the published ratios now include sky on ink (6.7:1), on paper (2.3:1) and ink on sky (6.7:1) (#47).
+- `dist/json/tokens.json` carries `$deprecated` and `dist/css/tokens.css` a `/* deprecated: ... */` comment on deprecated tokens (#47).
+
+### Added
+
+- Primitives `sky` `#67A5D9`, `sky-dark` `#B5DEF7`, `sky-soft` `#DDE5EE` and `sky-soft-dark` `#293037`, and the semantic `accent-on-highlight` (`--color-accent-on-highlight`, white on the highlight, decoration only) (#47).
+
+### Deprecated
+
+- `color.primitive.amber`, `amber-soft`, `amber-soft-dark` and `color.accent-on-amber` are aliases of `sky`, `sky-soft`, `sky-soft-dark` and `accent-on-highlight` and resolve to the sky values; they are removed in the next minor or major release (#47).
+
 ## [2.0.0] - 2026-12-20
 
 ### Changed

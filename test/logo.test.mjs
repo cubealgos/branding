@@ -17,14 +17,15 @@ test('wordmark is outlines only, no text or font reference', () => {
   assert.ok(wordmark().width > 0);
 });
 
-test('amber is never a logo colour', () => {
+test('the highlight (sky, issue #47) is never a logo colour', () => {
+  const highlights = [COLOURS.sky, COLOURS.skyDark];
   for (const n of ['mark', 'lockup-horizontal', 'lockup-stacked']) {
-    for (const [cw, fg] of [['ink', COLOURS.ink], ['paper', COLOURS.paper]]) assert.notEqual(fg, COLOURS.amber, `${n} ${cw}`);
+    for (const [cw, fg] of [['ink', COLOURS.ink], ['paper', COLOURS.paper]]) assert.ok(!highlights.includes(fg), `${n} ${cw}`);
   }
   // ink or paper; on the navy fill the on-accent white (issue #41)
   for (const [cw, { fg, bg }] of Object.entries(COLOURWAYS)) {
     assert.ok([COLOURS.ink, COLOURS.paper].includes(fg) || (bg === COLOURS.navy && fg === COLOURS.white), cw);
-    assert.notEqual(bg, COLOURS.amber, `${cw}: amber is not a logo ground`);
+    assert.ok(!highlights.includes(bg), `${cw}: the highlight is not a logo ground`);
   }
   assert.ok(artwork('lockup-horizontal').paths.length === 2);
 });
@@ -71,9 +72,9 @@ test('sting timeline lands on the 24 fps column of the motion tokens', async () 
   assert.equal(frameOf(T.pressPeak - T.press), 3);
   assert.equal(frameOf(T.echoEnd - T.press), 17);
   assert.equal(frameOf(1800), 43);
-  // issue #41: no amber in the sting; the echo draws in the accent
+  // issues #41 and #47: no highlight (amber before, sky now) in the sting; the echo draws in the accent
   assert.deepEqual(Object.keys(BACKGROUNDS), ['paper', 'ink', 'navy']);
-  for (const bg of Object.keys(BACKGROUNDS)) assert.doesNotMatch(stingSvg(bg, { loop: true }), /#D9831A/i, bg);
+  for (const bg of Object.keys(BACKGROUNDS)) for (const h of ['#D9831A', COLOURS.sky, COLOURS.skyDark]) assert.ok(!stingSvg(bg, { loop: true }).toUpperCase().includes(h), `${bg} ${h}`);
   const once = stingSvg('paper');
   assert.match(once, /class="a echo" stroke="#1F3C70"/); // navy echo on paper
   assert.match(once, /class="a fillin" fill="#16181D"/); // ink mark on paper
