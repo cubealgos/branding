@@ -49,7 +49,7 @@
       },
       "echo": {
         "$value": "700ms",
-        "$description": "The amber echo after a meaningful completion. Default easing: echo.",
+        "$description": "The echo after a meaningful completion, in the accent (never amber). Default easing: echo.",
         "$extensions": {
           "com.cubealgos.frames": {
             "fps24": 17,
@@ -119,7 +119,7 @@
           0.3,
           1
         ],
-        "$description": "The amber echo leaving the mark."
+        "$description": "The echo leaving the mark."
       },
       "ease-out": {
         "$value": [

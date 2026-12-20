@@ -17,11 +17,15 @@ export const FPS = 24;
 export const GIF_FPS = 25; // 3.2 s = 80 frames of 4 cs: an exact GIF delay
 export const LOOP_MS = 3200;
 export const SING_MS = D('sting'); // 1800
+/**
+ * The echo draws in the accent, never amber (issue #41: amber is only a highlight): `accent-fill`
+ * of the ground's theme (navy on paper, the light navy on ink), and on the navy fill itself the
+ * on-accent white, the same white as the mark.
+ */
 export const BACKGROUNDS = {
-  paper: { bg: COLOURS.paper, fg: COLOURS.ink, echo: COLOURS.amber },
-  ink: { bg: COLOURS.ink, fg: COLOURS.paper, echo: COLOURS.amber },
-  navy: { bg: COLOURS.navy, fg: COLOURS.paper, echo: COLOURS.amber },
-  amber: { bg: COLOURS.amber, fg: COLOURS.ink, echo: COLOURS.white },
+  paper: { bg: COLOURS.paper, fg: COLOURS.ink, echo: COLOURS.navy },
+  ink: { bg: COLOURS.ink, fg: COLOURS.paper, echo: COLOURS.navyDark },
+  navy: { bg: COLOURS.navy, fg: COLOURS.white, echo: COLOURS.white },
 };
 /** Video formats: pixel size and the lockup's width as a fraction of the frame width. */
 export const FORMATS = {
@@ -231,8 +235,11 @@ export function sourceHash() {
 
 /** Prefix of every class and keyframe name in the mark sting, so inlining it cannot touch the host page. */
 export const MARK_PREFIX = 'cas-';
-/** The echo is the amber highlight (issue #41): `--color-highlight-fill`, the amber primitive as fallback. */
-export const MARK_ECHO = `var(--color-highlight-fill, ${COLOURS.amber})`;
+/**
+ * The echo draws in the accent, never amber (issue #41): `--cas-echo` if the host sets it (on a navy
+ * fill: `var(--color-on-accent)`), else `--color-accent-fill`, the navy primitive as fallback.
+ */
+export const MARK_ECHO = `var(--cas-echo, var(--color-accent-fill, ${COLOURS.navy}))`;
 const MARK_TRACKS = ['outline', 'fillin', 'press', 'echo'];
 const rest = (name) => Object.keys(TRACKS[name].at(-1)).filter((n) => CSS_PROP[n]).map((n) => `${CSS_PROP[n](TRACKS[name].at(-1)[n])};`).join(' ');
 
@@ -257,7 +264,7 @@ function markCss() {
 /**
  * The mark-only sting as an inline-ready SVG: no background, no wordmark, no ids, every class and
  * keyframe prefixed `cas-`. The mark is `currentColor` (ink on paper, paper on ink with the host's
- * `color`), the echo `var(--color-highlight-fill, amber)`. Plays once; animations stay paused until
+ * `color`), the echo `var(--cas-echo, var(--color-accent-fill, navy))`. Plays once; animations stay paused until
  * `.is-playing` is on the SVG or an ancestor; the base styles are the resting frame, which
  * `prefers-reduced-motion` shows as is.
  */

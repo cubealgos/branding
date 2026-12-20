@@ -17,6 +17,7 @@ export const COLOURS = {
   ink: tokens['color.primitive.ink'].$value,
   paper: tokens['color.primitive.paper'].$value,
   navy: tokens['color.primitive.navy'].$value,
+  navyDark: tokens['color.primitive.navy-dark'].$value,
   amber: tokens['color.primitive.amber'].$value,
   white: tokens['color.primitive.on-amber-white'].$value,
 };
@@ -29,9 +30,9 @@ export const COLOURWAYS = {
   ink: { fg: COLOURS.ink, bg: null },
   paper: { fg: COLOURS.paper, bg: null },
   'ink-on-paper': { fg: COLOURS.ink, bg: COLOURS.paper },
-  'ink-on-amber': { fg: COLOURS.ink, bg: COLOURS.amber },
   'paper-on-ink': { fg: COLOURS.paper, bg: COLOURS.ink },
-  'paper-on-navy': { fg: COLOURS.paper, bg: COLOURS.navy },
+  // on navy the mark is the on-accent white (issue #41); amber is never a logo ground
+  'white-on-navy': { fg: COLOURS.white, bg: COLOURS.navy },
 };
 
 let wordmarkCache;
