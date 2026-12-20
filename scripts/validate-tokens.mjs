@@ -23,7 +23,8 @@ export const primitives = {
   'navy-dark': '#8FB1EA',
   sky: '#67A5D9',
   'sky-soft': '#DDE5EE',
-  'sky-soft-dark': '#25313F',
+  'sky-dark': '#B5DEF7',
+  'sky-soft-dark': '#293037',
   'signal-text': '#9A5A0B',
   'fish-band': '#C5D8EA',
   'on-amber-white': '#FBFBFC',
@@ -33,8 +34,6 @@ export const primitives = {
   'accent-text-dark': '#E8A452',
 };
 
-/** The dark theme's highlight (issue #47): one of the four shades rendered for the owner. */
-export const skyDarkCandidates = ['#79C0F1', '#57C0E6', '#4299DC', '#9ED3F2'];
 
 /** Deprecated aliases kept for one minor version (issue #47): path -> the token they must reference. */
 export const deprecatedAliases = {
@@ -106,11 +105,6 @@ export function validate(trees) {
     else if (leaf.token.$value !== expected) {
       errors.push(`color.primitive.${name} is ${leaf.token.$value}, expected ${expected}`);
     }
-  }
-  const skyDark = leaves.get('color.primitive.sky-dark');
-  if (!skyDark) errors.push('missing primitive color.primitive.sky-dark');
-  else if (!skyDarkCandidates.includes(skyDark.token.$value)) {
-    errors.push(`color.primitive.sky-dark is ${skyDark.token.$value}, expected one of ${skyDarkCandidates.join(', ')}`);
   }
   for (const [path, target] of Object.entries(deprecatedAliases)) {
     const leaf = leaves.get(path);

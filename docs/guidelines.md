@@ -37,10 +37,10 @@ still resolve, as deprecated aliases of the sky tokens, until the next minor or 
 
 The dark theme needs values of its own, because the light ones fail on ink: card `#23262D`, muted
 `#9AA0AC`, rule `#2E323B`, the light navy `#8FB1EA` (`navy-dark`, 8.2:1 on ink), its own highlight sky
-`#57C0E6` (`sky-dark`, 8.5:1 on ink, clearly apart from the light navy) and sky soft `#25313F`
-(`sky-soft-dark`, 18% sky over ink). The dark highlight is one primitive, `sky-dark`, so changing
-its shade is a one-line change in `tokens/color.json`. The former amber text value `#E8A452` stays
-as a primitive, but no role uses it.
+`#B5DEF7` (`sky-dark`, 12.5:1 on ink, a pale sky well above the light navy) and sky soft `#293037`
+(`sky-soft-dark`, 12% `sky-dark` over ink, as `sky-soft` is 12% sky over paper). The dark highlight
+is one primitive, `sky-dark`, which every dark highlight role reads. The former amber text value
+`#E8A452` stays as a primitive, but no role uses it.
 
 ### Semantic roles
 
@@ -58,9 +58,9 @@ Use roles, not primitives, in interfaces. The CSS custom properties switch with 
 | `accent-text` (`--color-accent-text`) | `#1F3C70` | `#8FB1EA` | Accent text and links |
 | `on-accent` (`--color-on-accent`) | `#FBFBFC` | `#16181D` | Text and icons on a navy fill |
 | `focus` (`--color-focus`) | `#1F3C70` | `#8FB1EA` | Focus rings (3:1 against bg and card) |
-| `highlight-fill` (`--color-highlight-fill`) | `#67A5D9` | `#57C0E6` | The sky highlight: badges, markers, highlighted underlines and items; never decoration |
+| `highlight-fill` (`--color-highlight-fill`) | `#67A5D9` | `#B5DEF7` | The sky highlight: badges, markers, highlighted underlines and items; never decoration |
 | `on-highlight` (`--color-on-highlight`) | `#16181D` | `#16181D` | Text and icons on a sky fill |
-| `highlight-soft` (`--color-highlight-soft`) | `#DDE5EE` | `#25313F` | A soft sky ground for highlighted text |
+| `highlight-soft` (`--color-highlight-soft`) | `#DDE5EE` | `#293037` | A soft sky ground for highlighted text |
 
 ### The two rules
 
@@ -79,7 +79,7 @@ the highlight in that place:
    graphical object needs (an underline is decoration on the words it marks). Accent text is navy
    (`accent-text`), never sky; the main button is navy (`accent-fill`), not sky.
 2. **On the highlight, text is ink, and white is decoration.** Text and icons on a highlight fill are
-   ink (`on-highlight`: 6.7:1 on sky, 8.5:1 on the dark theme's `#57C0E6`); the logo is never placed
+   ink (`on-highlight`: 6.7:1 on sky, 12.5:1 on the dark theme's `#B5DEF7`); the logo is never placed
    on the highlight. White (`#FBFBFC`) on sky is 2.5:1, so it is decoration only (the body of the fish
    in `on-amber/`), never text. On navy, by contrast, text is
    white in the light theme and ink on the dark theme's light navy (`on-accent`).
@@ -116,23 +116,23 @@ if this copy is stale.
 | `focus/card` | light | boundary | `#1F3C70` | `#FBFBFC` | 10.47:1 | 3:1 | pass |
 | `focus/card` | dark | boundary | `#8FB1EA` | `#23262D` | 6.96:1 | 3:1 | pass |
 | `on-highlight/highlight-fill` | light | text | `#16181D` | `#67A5D9` | 6.73:1 | 4.5:1 | pass |
-| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#57C0E6` | 8.53:1 | 4.5:1 | pass |
+| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#B5DEF7` | 12.48:1 | 4.5:1 | pass |
 | `fg/highlight-fill` | light | text | `#16181D` | `#67A5D9` | 6.73:1 | 4.5:1 | pass |
-| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#57C0E6` | 1.79:1 | n/a | exempt |
+| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#B5DEF7` | 1.23:1 | n/a | exempt |
 | `fg/highlight-soft` | light | text | `#16181D` | `#DDE5EE` | 13.97:1 | 4.5:1 | pass |
-| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#25313F` | 11.39:1 | 4.5:1 | pass |
+| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#293037` | 11.51:1 | 4.5:1 | pass |
 | `muted/highlight-soft` | light | text | `#5A5F6B` | `#DDE5EE` | 5.03:1 | 4.5:1 | pass |
-| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#25313F` | 5.03:1 | 4.5:1 | pass |
+| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#293037` | 5.09:1 | 4.5:1 | pass |
 | `accent-text/highlight-soft` | light | text | `#1F3C70` | `#DDE5EE` | 8.52:1 | 4.5:1 | pass |
-| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#25313F` | 6.07:1 | 4.5:1 | pass |
+| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#293037` | 6.13:1 | 4.5:1 | pass |
 | `highlight-fill/accent-fill` | light | boundary | `#67A5D9` | `#1F3C70` | 4.11:1 | 3:1 | pass |
-| `highlight-fill/accent-fill` | dark | decoration | `#57C0E6` | `#8FB1EA` | 1.05:1 | n/a | exempt |
+| `highlight-fill/accent-fill` | dark | decoration | `#B5DEF7` | `#8FB1EA` | 1.53:1 | n/a | exempt |
 | `rule/bg` | light | decoration | `#CDD0D6` | `#EDEEF1` | 1.33:1 | n/a | exempt |
 | `rule/bg` | dark | decoration | `#2E323B` | `#16181D` | 1.38:1 | n/a | exempt |
 | `highlight-fill/bg` | light | decoration | `#67A5D9` | `#EDEEF1` | 2.27:1 | n/a | exempt |
-| `highlight-fill/bg` | dark | decoration | `#57C0E6` | `#16181D` | 8.53:1 | n/a | exempt |
+| `highlight-fill/bg` | dark | decoration | `#B5DEF7` | `#16181D` | 12.48:1 | n/a | exempt |
 | `accent-on-highlight/highlight-fill` | light | decoration | `#FBFBFC` | `#67A5D9` | 2.55:1 | n/a | exempt |
-| `accent-on-highlight/highlight-fill` | dark | decoration | `#FBFBFC` | `#57C0E6` | 2.01:1 | n/a | exempt |
+| `accent-on-highlight/highlight-fill` | dark | decoration | `#FBFBFC` | `#B5DEF7` | 1.38:1 | n/a | exempt |
 
 ## Typography
 

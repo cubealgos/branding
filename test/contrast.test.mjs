@@ -41,7 +41,7 @@ const tokens = {
   'color.theme.dark.fg': token('#EDEEF1'),
   'color.theme.dark.accent-fill': token('#8FB1EA'),
   'color.theme.dark.on-accent': token('#16181D'),
-  'color.theme.dark.highlight-fill': token('#57C0E6'),
+  'color.theme.dark.highlight-fill': token('#B5DEF7'),
 };
 
 test('a passing text pair passes in both themes', () => {

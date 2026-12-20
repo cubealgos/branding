@@ -71,7 +71,7 @@
         "light": "text",
         "dark": "decoration"
       },
-      "note": "In the dark theme fg is paper, which is only about 1.8:1 on sky-dark; text on a highlight fill is on-highlight (ink) in both themes, so this pair is a text pair on light only."
+      "note": "In the dark theme fg is paper, which is only about 1.2:1 on sky-dark; text on a highlight fill is on-highlight (ink) in both themes, so this pair is a text pair on light only."
     },
     {
       "fg": "fg",

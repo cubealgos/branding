@@ -9,12 +9,12 @@
   --color-primitive-navy: #1F3C70;
   --color-primitive-navy-dark: #8FB1EA;
   --color-primitive-sky: #67A5D9;
-  --color-primitive-sky-dark: #57C0E6;
+  --color-primitive-sky-dark: #B5DEF7;
   --color-primitive-sky-soft: #DDE5EE;
-  --color-primitive-sky-soft-dark: #25313F;
+  --color-primitive-sky-soft-dark: #293037;
   --color-primitive-amber: #67A5D9; /* deprecated: Since 2.1.0 (issue #47) the highlight is sky: use color.primitive.sky. This alias is removed in the next minor or major release. */
   --color-primitive-amber-soft: #DDE5EE; /* deprecated: Since 2.1.0 (issue #47): use color.primitive.sky-soft. This alias is removed in the next minor or major release. */
-  --color-primitive-amber-soft-dark: #25313F; /* deprecated: Since 2.1.0 (issue #47): use color.primitive.sky-soft-dark. This alias is removed in the next minor or major release. */
+  --color-primitive-amber-soft-dark: #293037; /* deprecated: Since 2.1.0 (issue #47): use color.primitive.sky-soft-dark. This alias is removed in the next minor or major release. */
   --color-primitive-signal-text: #9A5A0B;
   --color-primitive-fish-band: #C5D8EA;
   --color-primitive-on-amber-white: #FBFBFC;
@@ -103,9 +103,9 @@
     --color-accent-text: #8FB1EA;
     --color-on-accent: #16181D;
     --color-focus: #8FB1EA;
-    --color-highlight-fill: #57C0E6;
+    --color-highlight-fill: #B5DEF7;
     --color-on-highlight: #16181D;
-    --color-highlight-soft: #25313F;
+    --color-highlight-soft: #293037;
     color-scheme: dark;
   }
 }
@@ -120,8 +120,8 @@
   --color-accent-text: #8FB1EA;
   --color-on-accent: #16181D;
   --color-focus: #8FB1EA;
-  --color-highlight-fill: #57C0E6;
+  --color-highlight-fill: #B5DEF7;
   --color-on-highlight: #16181D;
-  --color-highlight-soft: #25313F;
+  --color-highlight-soft: #293037;
   color-scheme: dark;
 }

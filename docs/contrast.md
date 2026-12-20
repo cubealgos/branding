@@ -31,23 +31,23 @@ decoration has no threshold and is listed so the exemption stays visible.
 | `focus/card` | light | boundary | `#1F3C70` | `#FBFBFC` | 10.47:1 | 3:1 | pass |
 | `focus/card` | dark | boundary | `#8FB1EA` | `#23262D` | 6.96:1 | 3:1 | pass |
 | `on-highlight/highlight-fill` | light | text | `#16181D` | `#67A5D9` | 6.73:1 | 4.5:1 | pass |
-| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#57C0E6` | 8.53:1 | 4.5:1 | pass |
+| `on-highlight/highlight-fill` | dark | text | `#16181D` | `#B5DEF7` | 12.48:1 | 4.5:1 | pass |
 | `fg/highlight-fill` | light | text | `#16181D` | `#67A5D9` | 6.73:1 | 4.5:1 | pass |
-| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#57C0E6` | 1.79:1 | n/a | exempt |
+| `fg/highlight-fill` | dark | decoration | `#EDEEF1` | `#B5DEF7` | 1.23:1 | n/a | exempt |
 | `fg/highlight-soft` | light | text | `#16181D` | `#DDE5EE` | 13.97:1 | 4.5:1 | pass |
-| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#25313F` | 11.39:1 | 4.5:1 | pass |
+| `fg/highlight-soft` | dark | text | `#EDEEF1` | `#293037` | 11.51:1 | 4.5:1 | pass |
 | `muted/highlight-soft` | light | text | `#5A5F6B` | `#DDE5EE` | 5.03:1 | 4.5:1 | pass |
-| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#25313F` | 5.03:1 | 4.5:1 | pass |
+| `muted/highlight-soft` | dark | text | `#9AA0AC` | `#293037` | 5.09:1 | 4.5:1 | pass |
 | `accent-text/highlight-soft` | light | text | `#1F3C70` | `#DDE5EE` | 8.52:1 | 4.5:1 | pass |
-| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#25313F` | 6.07:1 | 4.5:1 | pass |
+| `accent-text/highlight-soft` | dark | text | `#8FB1EA` | `#293037` | 6.13:1 | 4.5:1 | pass |
 | `highlight-fill/accent-fill` | light | boundary | `#67A5D9` | `#1F3C70` | 4.11:1 | 3:1 | pass |
-| `highlight-fill/accent-fill` | dark | decoration | `#57C0E6` | `#8FB1EA` | 1.05:1 | n/a | exempt |
+| `highlight-fill/accent-fill` | dark | decoration | `#B5DEF7` | `#8FB1EA` | 1.53:1 | n/a | exempt |
 | `rule/bg` | light | decoration | `#CDD0D6` | `#EDEEF1` | 1.33:1 | n/a | exempt |
 | `rule/bg` | dark | decoration | `#2E323B` | `#16181D` | 1.38:1 | n/a | exempt |
 | `highlight-fill/bg` | light | decoration | `#67A5D9` | `#EDEEF1` | 2.27:1 | n/a | exempt |
-| `highlight-fill/bg` | dark | decoration | `#57C0E6` | `#16181D` | 8.53:1 | n/a | exempt |
+| `highlight-fill/bg` | dark | decoration | `#B5DEF7` | `#16181D` | 12.48:1 | n/a | exempt |
 | `accent-on-highlight/highlight-fill` | light | decoration | `#FBFBFC` | `#67A5D9` | 2.55:1 | n/a | exempt |
-| `accent-on-highlight/highlight-fill` | dark | decoration | `#FBFBFC` | `#57C0E6` | 2.01:1 | n/a | exempt |
+| `accent-on-highlight/highlight-fill` | dark | decoration | `#FBFBFC` | `#B5DEF7` | 1.38:1 | n/a | exempt |
 
 ## Published ratios
 
