@@ -20,15 +20,15 @@ Nine colours make the brand: navy is the main accent, amber the highlight. Use t
 | Colour | Hex | Token | Role |
 | --- | --- | --- | --- |
 | Paper | `#EDEEF1` | `color.primitive.paper` | Light ground; text on ink |
-| Ink | `#16181D` | `color.primitive.ink` | Text on paper, the dark ground, text and the logo on amber |
+| Ink | `#16181D` | `color.primitive.ink` | Text on paper, the dark ground, text on amber |
 | Navy | `#1F3C70` | `color.primitive.navy` | The main accent: buttons, links, active states, focus (9.3:1 on paper) |
 | Muted | `#5A5F6B` | `color.primitive.muted` | Secondary text on paper (5.5:1) |
 | Grid | `#CDD0D6` | `color.primitive.grid` | Hairlines and edges on paper; decoration |
-| Amber | `#D9831A` | `color.primitive.amber` | The highlight: badges, markers, the echo, the mascot; decoration |
+| Amber | `#D9831A` | `color.primitive.amber` | The highlight: badges, markers, highlighted items, and the mascot; never decoration |
 | Amber soft | `#EBE1D7` | `color.primitive.amber-soft` | A soft highlight ground for text: 12% amber over paper |
 | Signal text | `#9A5A0B` | `color.primitive.signal-text` | Amber as text on paper (4.7:1); no role uses it since the navy accent |
 | Fish band | `#E7CEB0` | `color.primitive.fish-band` | The clownfish band: 70% paper over amber; decoration |
-| White | `#FBFBFC` | `color.primitive.on-amber-white` | The light card surface; text on navy; takes the accent role on amber |
+| White | `#FBFBFC` | `color.primitive.on-amber-white` | The light card surface; text and the logo on navy (`on-accent`); the on-amber fish body |
 
 The dark theme needs values of its own, because the light ones fail on ink: card `#23262D`, muted
 `#9AA0AC`, rule `#2E323B`, the light navy `#8FB1EA` (`navy-dark`, 8.2:1 on ink) and amber soft
@@ -51,23 +51,25 @@ Use roles, not primitives, in interfaces. The CSS custom properties switch with 
 | `accent-text` (`--color-accent-text`) | `#1F3C70` | `#8FB1EA` | Accent text and links |
 | `on-accent` (`--color-on-accent`) | `#FBFBFC` | `#16181D` | Text and icons on a navy fill |
 | `focus` (`--color-focus`) | `#1F3C70` | `#8FB1EA` | Focus rings (3:1 against bg and card) |
-| `highlight-fill` (`--color-highlight-fill`) | `#D9831A` | `#D9831A` | The amber highlight: badges, markers, the echo; decoration |
-| `on-highlight` (`--color-on-highlight`) | `#16181D` | `#16181D` | Text and the mark on an amber fill |
+| `highlight-fill` (`--color-highlight-fill`) | `#D9831A` | `#D9831A` | The amber highlight: badges, markers, highlighted items; never decoration |
+| `on-highlight` (`--color-on-highlight`) | `#16181D` | `#16181D` | Text and icons on an amber fill |
 | `highlight-soft` (`--color-highlight-soft`) | `#EBE1D7` | `#392B1C` | A soft amber ground for highlighted text |
 
 ### The two rules
 
-Navy carries the interface: buttons, links, active states and the focus ring. Amber is the highlight
-that marks a moment or a detail, and the fish. Two rules keep amber in that place:
+Navy carries the interface and the brand: buttons, links, active states, the focus ring, the logo's
+ground, the sting's echo and transitions. Amber only highlights something (a badge, a marker, a
+highlighted item), and it is the fish's colour. Two rules keep amber in that place:
 
-1. **Amber is a highlight and decoration colour, never text or a boundary on paper.** Use it through
-   `highlight-fill` for badges, markers, the sting's echo and the fish, and `highlight-soft` for a
-   highlighted text ground. It is 2.5:1 on paper, so it is never text and never a UI boundary on the
+1. **Amber is only a highlight, never decoration, text or a boundary on paper.** Use it through
+   `highlight-fill` for badges and markers and `highlight-soft` for a highlighted text ground; the fish
+   are amber too. No logo, lockup, sting or transition carries amber: they use navy, ink, paper and
+   white (issue #41). It is 2.5:1 on paper, so it is never text and never a UI boundary on the
    light ground; on ink it is 6.1:1, on navy 3.7:1. Accent text is navy (`accent-text`), never amber;
    the main button is navy (`accent-fill`), not amber.
-2. **On amber, text and the mark are ink, and white is decoration.** Text and the logo on an amber
-   highlight fill are ink (`on-highlight`, 6.1:1). White (`#FBFBFC`) on amber is 2.8:1, so it is
-   decoration only (the amber sting's echo, the fish body), never text. On navy, by contrast, text is
+2. **On amber, text is ink, and white is decoration.** Text and icons on an amber highlight fill are
+   ink (`on-highlight`, 6.1:1); the logo is never placed on amber. White (`#FBFBFC`) on amber is 2.8:1,
+   so it is decoration only (the on-amber fish's body), never text. On navy, by contrast, text is
    white in the light theme and ink on the dark theme's light navy (`on-accent`).
 
 ### Contrast
@@ -170,20 +172,18 @@ still written "Cube Algos". Full detail, files and the clear-space diagram: [`lo
 | Stacked lockup | Square and narrow spaces: mark above wordmark | ![Stacked lockup](../assets/logo/png/lockup-stacked-ink-on-paper-256.png) |
 | Wordmark | Only where the mark already appears nearby | `assets/logo/wordmark.svg` |
 
-**Colourways: one colour per use, never amber, never navy.** The logo itself is only ink or paper;
-navy and amber are grounds.
+**Colourways: one colour per use, never amber, never navy.** The logo itself is ink, paper, or the
+on-accent white on navy; navy is a ground, and amber is neither colour nor ground for the logo.
 
 | Ground | Logo colour | File suffix |
 | --- | --- | --- |
 | Paper `#EDEEF1` | ink | `ink-on-paper` |
-| Navy `#1F3C70` | paper (9.3:1) | `paper-on-navy` |
-| Amber `#D9831A` (a highlight colourway) | ink | `ink-on-amber` |
+| Navy `#1F3C70` | white `#FBFBFC`, `on-accent` (10.5:1) | `white-on-navy` |
 | Ink `#16181D` | paper | `paper-on-ink` |
 | Transparent, you choose the ground | `ink` or `paper` | `ink`, `paper` |
 
 ![Mark, ink on paper](../assets/logo/png/mark-ink-on-paper-128.png)
-![Mark, paper on navy](../assets/logo/png/mark-paper-on-navy-128.png)
-![Mark, ink on amber](../assets/logo/png/mark-ink-on-amber-128.png)
+![Mark, white on navy](../assets/logo/png/mark-white-on-navy-128.png)
 ![Mark, paper on ink](../assets/logo/png/mark-paper-on-ink-128.png)
 
 **Clear space:** `x` on all sides, where `x` is one ring wall (14/64 of the mark's side). Nothing
@@ -194,10 +194,10 @@ enters that box.
 **Minimum size:** mark 16 px, wordmark lockup 96 px wide (print: lockup 20 mm wide). Below 16 px use
 the favicon set in `assets/favicon/`.
 
-**Misuse.** Do not recolour the logo, use amber or navy for it in any form, stretch, squash, rotate or skew it,
-outline it or add strokes, shadows, glows, gradients or other effects, place it on a busy background
-or photograph without a solid ground, or redraw it, re-set the wordmark in a font or change the
-chamfers.
+**Misuse.** Do not recolour the logo, use amber or navy for it in any form, put it on amber or add
+amber to it, stretch, squash, rotate or skew it, outline it or add strokes, shadows, glows, gradients
+or other effects, place it on a busy background or photograph without a solid ground, or redraw it,
+re-set the wordmark in a font or change the chamfers.
 
 ## The fish
 
@@ -245,7 +245,8 @@ The system is **"Draw, then press"**, one language for interfaces and video:
 - Lines draw, shapes fill.
 - A press marks completion: scale 1.04 to 1.06 (the token is 1.05), never a bounce.
 - Calm in between.
-- Amber marks the moment: the echo and highlights are amber, the interface around them is navy.
+- The echo and transitions are in the accent (navy), never amber; amber appears only where something is
+  highlighted.
 - Still is fine: under `prefers-reduced-motion: reduce` nothing animates and the key frame shows.
 
 ### Durations
@@ -258,7 +259,7 @@ Source: `tokens/motion.json`; for video tools `dist/motion/motion.json` carries 
 | quick | 200 | 5 | 12 | Button press, small toggles |
 | base | 300 | 7 | 18 | Cards, panels, menus |
 | press | 120 | 3 | 7 | The completion press |
-| echo | 700 | 17 | 42 | The amber echo after a meaningful completion |
+| echo | 700 | 17 | 42 | The echo after a meaningful completion |
 | draw | 900 | 22 | 54 | Lines and outlines being drawn |
 | wipe | 1000 | 24 | 60 | Chamfer wipe: 500 in, 500 out |
 | sting | 1800 | 43 | 108 | The full logo sting |
@@ -269,31 +270,31 @@ Source: `tokens/motion.json`; for video tools `dist/motion/motion.json` carries 
 | --- | --- | --- |
 | draw | `cubic-bezier(.65,0,.35,1)` | Things being built: strokes and wipes |
 | settle | `cubic-bezier(.2,.8,.3,1)` | Things arriving and settling: card text, the press |
-| echo | `cubic-bezier(.1,.6,.3,1)` | The amber echo leaving the mark |
+| echo | `cubic-bezier(.1,.6,.3,1)` | The echo leaving the mark |
 | ease-out | `cubic-bezier(.3,0,.2,1)` | Hover, focus and small UI responses |
 
 None overshoots, so nothing bounces.
 
 ### Transitions
 
-- **The chamfer wipe:** an amber panel with the logo's chamfer crosses the frame; scenes switch at its
+- **The chamfer wipe:** a navy panel (`accent-fill`) with the logo's chamfer crosses the frame; scenes switch at its
   centre. 500 ms in and 500 ms out (1000 ms in all).
-- **Text rise:** lines rise into place with a small stagger, and an amber underline is drawn left to
-  right.
+- **Text rise:** lines rise into place with a small stagger, and a navy underline (`accent-fill`) is
+  drawn left to right.
 
 ### The logo sting
 
-"Draw + Ping" with a single amber echo, 1800 ms: the outline draws (0 to 900 ms), the shape fills
+"Draw + Ping" with a single echo, 1800 ms: the outline draws (0 to 900 ms), the shape fills
 (850 to 1100 ms), one echo leaves the mark (scale 1 to 1.75, fading) while the mark presses to 1.06,
-and the wordmark slides in (1200 to 1500 ms). The GIF loops at 3.2 s. On navy the mark is paper and the
-echo amber; on amber (the highlight version) the mark is ink and the echo is white. Files, frame table and recipe: [`motion.md`](motion.md).
+and the wordmark slides in (1200 to 1500 ms). The GIF loops at 3.2 s. The echo draws in the accent, never
+amber: navy on paper, the light navy on ink, and on navy the mark and the echo are both the on-accent white. Files, frame table and recipe: [`motion.md`](motion.md).
 
 ![The sting's final frame](../assets/sting/sting-paper-still.png)
 
 ### Video structure
 
 16:9 and 9:16 share one timeline: **sting, wipe, headline, wipe, the fish swims in with a line, wipe,
-end card.** Sting videos exist on paper, ink, navy and amber at 16:9, 9:16 and 1:1 in `assets/sting/`.
+end card.** Sting videos exist on paper, ink and navy at 16:9, 9:16 and 1:1 in `assets/sting/`.
 
 ## Voice and copy rules
 

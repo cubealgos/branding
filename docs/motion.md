@@ -1,6 +1,7 @@
 # Motion: the logo sting
 
-Decision 22: "Draw, then press", and of ten stings the **Draw + Ping hybrid with a single amber echo**.
+Decision 22: "Draw, then press", and of ten stings the **Draw + Ping hybrid with a single echo**. The echo was amber
+until issue #41; it now draws in the accent, because amber is only a highlight.
 All files are brand assets (all rights reserved, `assets/LICENSE.md`).
 
 ## Timeline
@@ -16,12 +17,21 @@ tokens); the frames are `round(ms x 24 / 1000)`.
 | Wordmark `cubealgos` slides in beside the mark | 1200 to 1500 ms | from 29 |
 | GIF and video loop | 3200 ms: the lockup holds, fades out at 2800 to 3100 ms, restarts | 77 frames (3.208 s); the GIF is 80 frames at 25 fps = 3.200 s |
 
-Colour: the echo is amber `#D9831A`, the highlight, on paper `#EDEEF1` (ink mark), on ink `#16181D` (paper mark) and on navy `#1F3C70`
-(paper mark; amber is 3.7:1 on navy). On amber, the highlight version, the mark is ink and the **echo is white `#FBFBFC`** (white takes the accent role there). The outline fades out while the fill arrives (900 to 1150 ms), as on the prototype board. The lockup stays where it ends, so before the wordmark arrives the mark sits left of centre.
+Colour: **no amber.** The echo draws in the accent (`accent-fill` of the ground's theme):
+
+| Ground | Mark | Echo |
+| --- | --- | --- |
+| Paper `#EDEEF1` | ink `#16181D` | navy `#1F3C70` (light `accent-fill`, 9.3:1 on paper) |
+| Ink `#16181D` | paper `#EDEEF1` | light navy `#8FB1EA` (dark `accent-fill`, 8.2:1 on ink) |
+| Navy `#1F3C70` | white `#FBFBFC` (`on-accent`) | white `#FBFBFC` (`on-accent`, 10.5:1): the same line as the mark, read as an echo by its scale and fade |
+
+There is no amber sting: the former `sting-amber*` files are withdrawn (issue #41).
+
+The outline fades out while the fill arrives (900 to 1150 ms), as on the prototype board. The lockup stays where it ends, so before the wordmark arrives the mark sits left of centre.
 
 ## Files (`assets/sting/`)
 
-For each background `paper`, `ink`, `navy`, `amber`:
+For each background `paper`, `ink`, `navy`:
 
 | File | What |
 | --- | --- |
@@ -38,9 +48,10 @@ The **mark-only sting** (no wordmark, no background, no colourways) is for inlin
 | `sting-mark-still.svg` | The resting frame (the mark in `currentColor`), for docs and as the `prefers-reduced-motion` look |
 
 Inline it (paste the SVG into the page): it is then **theme-aware**, because the mark is `currentColor` (set `color`
-on the SVG or an ancestor: ink on paper, paper on ink) and the echo is `var(--color-highlight-fill, #D9831A)`, the amber highlight (it read `--color-accent-fill` before the navy
-accent, issue #41). As
-`<img>` it cannot read the page's theme, so the mark is black and the echo the amber fallback: use inline for
+on the SVG or an ancestor: ink on paper, paper on ink) and the echo is `var(--cas-echo, var(--color-accent-fill, #1F3C70))`: the accent, navy on the light theme and the
+light navy on the dark one, never amber (issue #41). On a navy fill set both to the on-accent white:
+`color: var(--color-on-accent); --cas-echo: var(--color-on-accent)`. As
+`<img>` it cannot read the page's theme, so the mark is black and the echo the navy fallback: use inline for
 anything that must follow light and dark. Every class and keyframe is prefixed `cas-` and the SVG has no ids, so it
 cannot leak into the host page (give it a width; it is `display: block`).
 
