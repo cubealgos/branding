@@ -5,6 +5,8 @@ All notable changes to this repository are documented here, in the
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-20
+
 ### Changed
 
 - **BREAKING:** navy is the main accent, amber becomes the highlight colour (#41). Remapped roles, both themes (light / dark):
@@ -17,7 +19,6 @@ All notable changes to this repository are documented here, in the
 - The amber rule and the on-amber rule now apply to `highlight-fill` and `on-highlight` and say amber is a highlight, never decoration (token descriptions, `check:tokens`, `check:contrast`, `docs/guidelines.md`); `docs/contrast.md` and `tokens/contrast-pairs.json` regenerated with the navy pairs, every text pair at 4.5:1 and every boundary pair at 3:1 (#41).
 - `scripts/check-sting-frames.mjs` finds the echo by its position outside the mark, not by its colour, since on navy the echo is the mark's own white (#41).
 - `docs/mascot.md`: the fish keep amber and are checked against navy grounds (3.7:1 on `#1F3C70`; not on the dark theme's light navy) (#41).
-
 - `CLA.md` and `CONTRIBUTING.md`: brand-asset contributions are now stated as not covered by the CLA and accepted only under a separate written agreement, replacing the "gift of rights" wording, which is not a legal term (UrhG §29(1): copyright cannot be transferred) (#39).
 
 ### Added
