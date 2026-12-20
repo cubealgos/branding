@@ -14,7 +14,7 @@ ever disagree, the token file wins and this page is the bug.
 
 ## Palette
 
-Nine colours make the brand: navy is the main accent, amber the highlight. Use the token names in code
+Ten colours make the brand: navy is the main accent, amber the highlight. Use the token names in code
 (`dist/css/tokens.css`); the hex values are for design tools.
 
 | Colour | Hex | Token | Role |
@@ -65,8 +65,11 @@ highlighted item), and it is the fish's colour. Two rules keep amber in that pla
    `highlight-fill` for badges and markers and `highlight-soft` for a highlighted text ground; the fish
    are amber too. No logo, lockup, sting or transition carries amber: they use navy, ink, paper and
    white (issue #41). It is 2.5:1 on paper, so it is never text and never a UI boundary on the
-   light ground; on ink it is 6.1:1, on navy 3.7:1. Accent text is navy (`accent-text`), never amber;
-   the main button is navy (`accent-fill`), not amber.
+   light ground; on ink it is 6.1:1, on navy 3.7:1. On the light ground a highlight carries its
+   meaning in its ink text or icon (`on-highlight`), never in the amber shape alone: at 2.5:1 on
+   paper and 2.8:1 on the light card, an amber-only dot or bar is below the 3:1 a graphical object
+   needs. Accent text is navy (`accent-text`), never amber; the main button is navy (`accent-fill`),
+   not amber.
 2. **On amber, text is ink, and white is decoration.** Text and icons on an amber highlight fill are
    ink (`on-highlight`, 6.1:1); the logo is never placed on amber. White (`#FBFBFC`) on amber is 2.8:1,
    so it is decoration only (the on-amber fish's body), never text. On navy, by contrast, text is
@@ -219,7 +222,7 @@ fish": a generic clownfish, never a specific film character. Detail and files: [
 
 | Version | Body | Band | Eyes | For |
 | --- | --- | --- | --- | --- |
-| Standard (`assets/fish/`) | amber `#D9831A` | `#E7CEB0` | ink `#16181D` | every background except amber |
+| Standard (`assets/fish/`) | amber `#D9831A` | `#E7CEB0` | ink `#16181D` | every background except amber and the dark theme's light navy `#8FB1EA` |
 | On amber (`assets/fish/on-amber/`) | white `#FBFBFC` | `#E7CEB0` | ink | amber backgrounds |
 
 The fish keep amber with the navy accent. On the light theme's navy (`#1F3C70`) the standard fish

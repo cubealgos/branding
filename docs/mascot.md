@@ -18,7 +18,7 @@ Decision 13: the secondary character is a chubby clownfish with a forked tail. I
 
 | Version | Body | Band | Eyes | For |
 | --- | --- | --- | --- | --- |
-| standard (`assets/fish/`) | amber `#D9831A` | `fish-band` `#E7CEB0` (1.9:1 on the body, decoration only) | ink `#16181D` | every background except amber |
+| standard (`assets/fish/`) | amber `#D9831A` | `fish-band` `#E7CEB0` (1.9:1 on the body, decoration only) | ink `#16181D` | every background except amber and the dark theme's light navy `#8FB1EA` |
 | on amber (`assets/fish/on-amber/`) | white `#FBFBFC` | `#E7CEB0` (now darker than the body) | ink | amber backgrounds |
 
 The extras (`?`, `z Z`) are ink by default and read `--fish-extra`, so inline SVG on an ink background sets
