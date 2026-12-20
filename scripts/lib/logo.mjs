@@ -18,7 +18,8 @@ export const COLOURS = {
   paper: tokens['color.primitive.paper'].$value,
   navy: tokens['color.primitive.navy'].$value,
   navyDark: tokens['color.primitive.navy-dark'].$value,
-  amber: tokens['color.primitive.amber'].$value,
+  sky: tokens['color.primitive.sky'].$value,
+  skyDark: tokens['color.primitive.sky-dark'].$value,
   white: tokens['color.primitive.on-amber-white'].$value,
 };
 export const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -31,7 +32,7 @@ export const COLOURWAYS = {
   paper: { fg: COLOURS.paper, bg: null },
   'ink-on-paper': { fg: COLOURS.ink, bg: COLOURS.paper },
   'paper-on-ink': { fg: COLOURS.paper, bg: COLOURS.ink },
-  // on navy the mark is the on-accent white (issue #41); amber is never a logo ground
+  // on navy the mark is the on-accent white (issue #41); the highlight (sky, issue #47) is never a logo ground
   'white-on-navy': { fg: COLOURS.white, bg: COLOURS.navy },
 };
 

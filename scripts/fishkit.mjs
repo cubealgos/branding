@@ -18,9 +18,9 @@ export const ORIGIN = [72, 40];
 /** Includes every extra (the "?", the "z Z", the tear's fall) and the tilted bodies without clipping. */
 export const VIEWBOX = [-4, -6, 144, 90];
 
-/** The two colour versions: standard (every background except amber) and on amber. */
+/** The two colour versions: standard (every background except the highlight) and on the highlight (sky, issue #47; the `on-amber/` directory name is kept from 2.0 so no path breaks). */
 export const VERSIONS = {
-  standard: { dir: '', body: tok('amber'), band: tok('fish-band'), ink: tok('ink') },
+  standard: { dir: '', body: tok('sky'), band: tok('fish-band'), ink: tok('ink') },
   'on-amber': { dir: 'on-amber/', body: tok('on-amber-white'), band: tok('fish-band'), ink: tok('ink') },
 };
 /** The extras' fill: ink by default, overridable with `--fish-extra` (paper on an ink background). */
