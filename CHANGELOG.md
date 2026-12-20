@@ -5,6 +5,8 @@ All notable changes to this repository are documented here, in the
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-20
+
 ### Changed
 
 - The highlight moves from amber to sky (#47). Remapped roles, light / dark:
